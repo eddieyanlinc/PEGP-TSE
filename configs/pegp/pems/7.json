@@ -1,0 +1,5 @@
+{
+ "cases": ["7", "7s1", "7s2", "7s3", "7s4"],
+ "pegp_lwr": {"inducing": 256, "epochs": 50, "phys_init": 0.7, "len_init": [24, 8], "res_len_init": [1, 1]},
+ "pegp_arz": {"inducing": 256, "epochs": 70, "len_init": [24, 8], "res_len_init": [1, 1]}
+}

@@ -1,0 +1,1351 @@
+PEGP.principalSVD (n p q : ℕ) (QX : Matrix (Fin n) (Fin p) ℝ) (QY : Matrix (Fin n) (Fin q) ℝ) :
+  ∃ U V σ,
+    U.transpose * U = 1 ∧
+      V.transpose * V = 1 ∧
+        (∀ (i : Fin (min p q)), 0 ≤ σ i) ∧ Antitone σ ∧ QX.transpose * QY = U * Matrix.diagonal σ * V.transpose
+'PEGP.principalSVD' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA2.{u_2} {Z : Type u_2} [Fintype Z] [DecidableEq Z] (Kzz : Matrix Z Z ℝ) (m : Z → ℝ) (h : IsUnit Kzz.det) :
+  PEGP.inducingMean Kzz Kzz m = m ∧ Kzz⁻¹.mulVec (PEGP.inducingMean Kzz Kzz m) = Kzz⁻¹.mulVec m
+'PEGP.eqA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA1.{u_1, u_2} {X : Type u_1} {Z : Type u_2} [Fintype X] [Fintype Z] [DecidableEq Z] (Kxz : Matrix X Z ℝ)
+  (Kzz : Matrix Z Z ℝ) (m : Z → ℝ) (h : IsUnit Kzz.det) :
+  PEGP.inducingMean Kxz Kzz m = Kxz.mulVec (Kzz⁻¹.mulVec (PEGP.inducingMean Kzz Kzz m))
+'PEGP.eqA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA3 {n m : ℕ} (Kp Kr : PEGP.BlockKernel) (s : Fin n → PEGP.Site) (z : Fin m → PEGP.Site) :
+  PEGP.gram (PEGP.total Kp Kr) s z = PEGP.gram Kp s z + PEGP.gram Kr s z
+'PEGP.eqA3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA4.{u_1, u_2} {X : Type u_1} {Z : Type u_2} [Fintype X] [Fintype Z] [DecidableEq Z] (Kp : Matrix X Z ℝ)
+  (α : Z → ℝ) : Kp.mulVec α = fun x => ∑ z, Kp x z * α z
+'PEGP.eqA4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA5.{u_1, u_2} {X : Type u_1} {Z : Type u_2} [Fintype X] [Fintype Z] [DecidableEq Z] (Kr : Matrix X Z ℝ)
+  (α : Z → ℝ) : Kr.mulVec α = fun x => ∑ z, Kr x z * α z
+'PEGP.eqA5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.meanAdditive.{u_1, u_2} {X : Type u_1} {Z : Type u_2} [Fintype X] [Fintype Z] [DecidableEq Z]
+  (Kp Kr : Matrix X Z ℝ) (α : Z → ℝ) : (Kp + Kr).mulVec α = Kp.mulVec α + Kr.mulVec α
+'PEGP.meanAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA6 (wf cf cb : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.kMix wf cf cb k s z = wf * PEGP.lwrKernel cf k s z + (1 - wf) * PEGP.lwrKernel (-cb) k s z
+'PEGP.eqA6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA7 {n m : ℕ} (wf cf cb γ : ℝ) (k : PEGP.ScalarKernel) (s : Fin n → PEGP.Site) (z : Fin m → PEGP.Site)
+  (i : PEGP.Outputs n) (j : PEGP.Outputs m) :
+  PEGP.gram (PEGP.physLWR wf cf cb γ k) s z i j =
+    PEGP.kMix wf cf cb k (s i.1) (z j.1) * (PEGP.bVec γ i.2 * PEGP.bVec γ j.2)
+'PEGP.eqA7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA8 {n m : ℕ} (l₁ l₂ a b : ℝ) (k : PEGP.ScalarKernel) (s : Fin n → PEGP.Site) (z : Fin m → PEGP.Site)
+  (i : PEGP.Outputs n) (j : PEGP.Outputs m) :
+  PEGP.gram (PEGP.structured l₁ l₂ a b k) s z i j = PEGP.structured l₁ l₂ a b k (s i.1) (z j.1) i.2 j.2
+'PEGP.eqA8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA9 {m : ℕ} (f g : PEGP.State) (pts : Fin m → PEGP.Site × Fin 2) :
+  PEGP.stack (f + g) pts = PEGP.stack f pts + PEGP.stack g pts
+'PEGP.eqA9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA10 {m : ℕ} (μ μp μr : PEGP.State) (pts : Fin m → PEGP.Site × Fin 2) (h : ∀ (s : PEGP.Site), μ s = μp s + μr s) :
+  PEGP.stack μ pts = PEGP.stack μp pts + PEGP.stack μr pts
+'PEGP.eqA10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA11.{u_1} {ι : Type u_1} [Fintype ι] (μ μp : ι → ℝ) : PEGP.alignedShareVec μ μp = μ ⬝ᵥ μp / μ ⬝ᵥ μ
+'PEGP.eqA11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA12.{u_1} {ι : Type u_1} [Fintype ι] (μ μr : ι → ℝ) : PEGP.alignedShareVec μ μr = μ ⬝ᵥ μr / μ ⬝ᵥ μ
+'PEGP.eqA12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA13.{u_1} {ι : Type u_1} [Fintype ι] (μ μp μr : ι → ℝ) (h : μ = μp + μr) (h0 : μ ≠ 0) :
+  PEGP.alignedShareVec μ μp + PEGP.alignedShareVec μ μr = 1
+'PEGP.eqA13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA14.{u_1} {ι : Type u_1} [Fintype ι] (μ μp : ι → ℝ) : PEGP.energyShareVec μ μp = μp ⬝ᵥ μp / μ ⬝ᵥ μ
+'PEGP.eqA14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA15.{u_1} {ι : Type u_1} [Fintype ι] (μ μr : ι → ℝ) : PEGP.energyShareVec μ μr = μr ⬝ᵥ μr / μ ⬝ᵥ μ
+'PEGP.eqA15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA16.{u_1} {ι : Type u_1} [Fintype ι] (μ μp μr : ι → ℝ) (h : μ = μp + μr) :
+  μ ⬝ᵥ μ = μp ⬝ᵥ μp + μr ⬝ᵥ μr + 2 * μp ⬝ᵥ μr
+'PEGP.eqA16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.alignedNegative.{u_1} {ι : Type u_1} [Fintype ι] (μ c : ι → ℝ) (h0 : μ ≠ 0) :
+  PEGP.alignedShareVec μ c < 0 ↔ μ ⬝ᵥ c < 0
+'PEGP.alignedNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA17.{u_1} {ι : Type u_1} [Fintype ι] (μ μp μr : ι → ℝ) (h0 : μ ≠ 0) :
+  PEGP.alignedShareVec μ μr / PEGP.alignedShareVec μ μp = μ ⬝ᵥ μr / μ ⬝ᵥ μp
+'PEGP.eqA17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqA18 {D m : ℕ} (μ μp μr : Fin D → Fin m → ℝ) :
+  PEGP.stacked μ ⬝ᵥ PEGP.stacked μr / PEGP.stacked μ ⬝ᵥ PEGP.stacked μp =
+    (∑ d, μ d ⬝ᵥ μ d * PEGP.alignedShareVec (μ d) (μr d)) / ∑ d, μ d ⬝ᵥ μ d * PEGP.alignedShareVec (μ d) (μp d)
+'PEGP.eqA18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.jointBetween {D m : ℕ} [NeZero D] (μ μp μr : Fin D → Fin m → ℝ)
+  (hp : ∀ (d : Fin D), 0 < μ d ⬝ᵥ μ d * PEGP.alignedShareVec (μ d) (μp d)) :
+  have a := fun d => μ d ⬝ᵥ μ d * PEGP.alignedShareVec (μ d) (μr d);
+  have b := fun d => μ d ⬝ᵥ μ d * PEGP.alignedShareVec (μ d) (μp d);
+  have R := (∑ d, a d) / ∑ d, b d;
+  (∃ d, PEGP.alignedShareVec (μ d) (μr d) / PEGP.alignedShareVec (μ d) (μp d) ≤ R) ∧
+    ∃ d, R ≤ PEGP.alignedShareVec (μ d) (μr d) / PEGP.alignedShareVec (μ d) (μp d)
+'PEGP.jointBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.offsetAllocation.{u_1} {ι : Type u_1} [Fintype ι] (Dy : Matrix ι ι ℝ) (μp μr bp br my : ι → ℝ) :
+  Dy.mulVec μp + bp + (Dy.mulVec μr + br) = Dy.mulVec (μp + μr) + my ↔ bp + br = my
+'PEGP.offsetAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.densityNotAdditive (κ : ℝ) (hκ : 0 < κ) :
+  have Pinv := fun z => √(2 * z / κ);
+  ∃ a b, 0 ≤ a ∧ 0 ≤ b ∧ Pinv (a + b) ≠ Pinv a + Pinv b
+'PEGP.densityNotAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB1 (mr sr ρ : ℝ) : PEGP.standardize mr sr ρ = (ρ - mr) / sr
+'PEGP.eqB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB2 (mu su u : ℝ) : PEGP.standardize mu su u = (u - mu) / su
+'PEGP.eqB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.destandardize (m s y : ℝ) (hs : s ≠ 0) : m + s * PEGP.standardize m s y = y
+'PEGP.destandardize' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB3.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X : Ω → ℝ) (hX : MeasureTheory.Integrable X q) : ∫ (ω : Ω), m + s * X ω ∂q = m + s * ∫ (ω : Ω), X ω ∂q
+'PEGP.eqB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB4.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X : Ω → ℝ) (hX : MeasureTheory.Integrable X q) : ∫ (ω : Ω), m + s * X ω ∂q = m + s * ∫ (ω : Ω), X ω ∂q
+'PEGP.eqB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB5.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X : Ω → ℝ) (hX : MeasureTheory.MemLp X 2 q) :
+  ProbabilityTheory.variance (fun ω => m + s * X ω) q = s ^ 2 * ProbabilityTheory.variance X q
+'PEGP.eqB5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB6.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X : Ω → ℝ) (hX : MeasureTheory.MemLp X 2 q) :
+  ProbabilityTheory.variance (fun ω => m + s * X ω) q = s ^ 2 * ProbabilityTheory.variance X q
+'PEGP.eqB6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB7.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X E : Ω → ℝ) (hx : MeasureTheory.MemLp X 2 q) (he : MeasureTheory.MemLp E 2 q)
+  (hi : ProbabilityTheory.IndepFun X E q) :
+  ProbabilityTheory.variance (fun ω => m + s * (X ω + E ω)) q =
+    s ^ 2 * (ProbabilityTheory.variance X q + ProbabilityTheory.variance E q)
+'PEGP.eqB7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB8.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (m s : ℝ) (X E : Ω → ℝ) (hx : MeasureTheory.MemLp X 2 q) (he : MeasureTheory.MemLp E 2 q)
+  (hi : ProbabilityTheory.IndepFun X E q) :
+  ProbabilityTheory.variance (fun ω => m + s * (X ω + E ω)) q =
+    s ^ 2 * (ProbabilityTheory.variance X q + ProbabilityTheory.variance E q)
+'PEGP.eqB8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB9 (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  PEGP.normalLaw q (PEGP.mean q) (PEGP.cov q)
+'PEGP.eqB9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB10 (q : MeasureTheory.Measure PEGP.Vec) : PEGP.mean q = ![PEGP.mean q 0, PEGP.mean q 1]
+'PEGP.eqB10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB11 (q : MeasureTheory.Measure PEGP.Vec) :
+  PEGP.cov q = !![PEGP.cov q 0 0, PEGP.cov q 0 1; PEGP.cov q 0 1, PEGP.cov q 1 1]
+'PEGP.eqB11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB12 (s m : PEGP.Vec) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  PEGP.mean (PEGP.marginal (Matrix.diagonal s) q (MeasureTheory.Measure.dirac m)) =
+    m + (Matrix.diagonal s).mulVec (PEGP.mean q)
+'PEGP.eqB12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB13 (s m : PEGP.Vec) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  PEGP.cov (PEGP.marginal (Matrix.diagonal s) q (MeasureTheory.Measure.dirac m)) =
+    Matrix.diagonal s * PEGP.cov q * Matrix.diagonal s
+'PEGP.eqB13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB14 (s : PEGP.Vec) (ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian ν] :
+  PEGP.cov (PEGP.marginal (Matrix.diagonal s) ν (MeasureTheory.Measure.dirac 0)) =
+    Matrix.diagonal s * PEGP.cov ν * Matrix.diagonal s
+'PEGP.eqB14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB15 (q ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] [ProbabilityTheory.IsGaussian ν] :
+  PEGP.cov (PEGP.marginal 1 q ν) = PEGP.plusNoise (PEGP.cov q) (PEGP.cov ν)
+'PEGP.eqB15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB16 (P : OpenPartialHomeomorph ℝ ℝ) (w : PEGP.Vec) : PEGP.inverseState (↑P.symm) w = ![↑P.symm (w 0 - w 1), w 1]
+'PEGP.eqB16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB17 (P : OpenPartialHomeomorph ℝ ℝ) (m : PEGP.Vec) : PEGP.inverseState (↑P.symm) m 0 = ↑P.symm (m 0 - m 1)
+'PEGP.eqB17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB18 (P : OpenPartialHomeomorph ℝ ℝ) (w h : PEGP.Vec) (ht : w 0 - w 1 ∈ P.target)
+  (hd : DifferentiableAt ℝ (↑P) (↑P.symm (w 0 - w 1))) (hn : deriv (↑P) (↑P.symm (w 0 - w 1)) ≠ 0) :
+  PEGP.jac (deriv (↑P) (↑P.symm (w 0 - w 1))) =
+      !![1 / deriv (↑P) (↑P.symm (w 0 - w 1)), -(1 / deriv (↑P) (↑P.symm (w 0 - w 1))); 0, 1] ∧
+    ∀ (i : Fin 2),
+      deriv (fun e => PEGP.inverseState (↑P.symm) (w + e • h) i) 0 =
+        Matrix.mulVec (PEGP.jac (deriv (↑P) (↑P.symm (w 0 - w 1)))) h i
+'PEGP.eqB18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.speedMeanExact (P : OpenPartialHomeomorph ℝ ℝ) (q : MeasureTheory.Measure PEGP.Vec) :
+  ∫ (w : PEGP.Vec), PEGP.inverseState (↑P.symm) w 1 ∂q = PEGP.mean q 1
+'PEGP.speedMeanExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB19 (P : OpenPartialHomeomorph ℝ ℝ) (q ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] :
+  have g := PEGP.inverseState ↑P.symm;
+  have J := PEGP.jac (deriv (↑P) (g (PEGP.mean (PEGP.marginal 1 q ν)) 0));
+  PEGP.normalLaw (PEGP.deltaLaw g J (PEGP.marginal 1 q ν)) (g (PEGP.mean (PEGP.marginal 1 q ν)))
+    (J * (PEGP.cov q + PEGP.cov ν) * Matrix.transpose J)
+'PEGP.eqB19' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB20 (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  ProbabilityTheory.variance (fun w => w 1) q = PEGP.cov q 1 1 ∧ ![0, 1] ⬝ᵥ (PEGP.cov q).mulVec ![0, 1] = PEGP.cov q 1 1
+'PEGP.eqB20' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqB21 (P : OpenPartialHomeomorph ℝ ℝ) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  have g := PEGP.inverseState ↑P.symm;
+  have p := deriv (↑P) (g (PEGP.mean q) 0);
+  ProbabilityTheory.variance (fun v => v 0) (PEGP.deltaLaw g (PEGP.jac p) q) =
+    ![1 / p, -(1 / p)] ⬝ᵥ (PEGP.cov q).mulVec ![1 / p, -(1 / p)]
+'PEGP.eqB21' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC1 (V : ℝ → ℝ) (ρ : PEGP.Field) (s : PEGP.Site) :
+  PEGP.LWR V ρ s ↔ PEGP.dt ρ s + PEGP.dx (fun y => PEGP.flux V (ρ y)) s = 0
+'PEGP.eqC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC2 (V : ℝ → ℝ) (r : ℝ) : PEGP.flux V r = r * V r
+'PEGP.eqC2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC3 (V : ℝ → ℝ) (r₀ : ℝ) : PEGP.lwrSpeed V r₀ = V r₀
+'PEGP.eqC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC4 (ρ : PEGP.Field) (r₀ : ℝ) (s : PEGP.Site) : ρ s = r₀ + PEGP.perturb ρ r₀ s
+'PEGP.eqC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC5 {V : ℝ → ℝ} {r₀ : ℝ} (hV : ContDiffAt ℝ 2 V r₀) (ρ : PEGP.Field) (s : PEGP.Site) :
+  V (ρ s) = PEGP.lwrSpeed V r₀ + PEGP.perturb (fun y => V (ρ y)) (V r₀) s ∧
+    ∃ C ≥ 0, ∀ᶠ (r : ℝ) in nhds r₀, |V r - V r₀ - deriv V r₀ * (r - r₀)| ≤ C * (r - r₀) ^ 2
+'PEGP.eqC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC6 {V : ℝ → ℝ} {r₀ : ℝ} (hV : ContDiffAt ℝ 2 V r₀) :
+  ∃ C ≥ 0,
+    ∀ᶠ (r : ℝ) in nhds r₀, |PEGP.flux V r - (PEGP.flux V r₀ + deriv (PEGP.flux V) r₀ * (r - r₀))| ≤ C * (r - r₀) ^ 2
+'PEGP.eqC6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC7 {V : ℝ → ℝ} {r₀ : ℝ} (hV : DifferentiableAt ℝ V r₀) :
+  deriv (PEGP.flux V) r₀ = V r₀ + r₀ * deriv V r₀ ∧ PEGP.lam0 V r₀ = V r₀ + r₀ * deriv V r₀
+'PEGP.eqC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC8 (V : ℝ → ℝ) (r₀ : ℝ) (ρ : PEGP.Field) (s : PEGP.Site) (hx : DifferentiableAt ℝ (fun x => ρ (x, s.2)) s.1) :
+  PEGP.dt ρ s + PEGP.dx (fun y => PEGP.linFlux V r₀ (ρ y)) s =
+    PEGP.dt (PEGP.perturb ρ r₀) s + PEGP.lam0 V r₀ * PEGP.dx (PEGP.perturb ρ r₀) s
+'PEGP.eqC8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrRemainder (V : ℝ → ℝ) (r₀ : ℝ) (ρ : PEGP.Field) (s : PEGP.Site) (hq : DifferentiableAt ℝ (PEGP.flux V) (ρ s))
+  (hx : DifferentiableAt ℝ (fun x => ρ (x, s.2)) s.1) :
+  PEGP.dt ρ s + PEGP.dx (fun y => PEGP.flux V (ρ y)) s =
+    PEGP.dt (PEGP.perturb ρ r₀) s + PEGP.lam0 V r₀ * PEGP.dx (PEGP.perturb ρ r₀) s +
+      (deriv (PEGP.flux V) (ρ s) - PEGP.lam0 V r₀) * PEGP.dx (PEGP.perturb ρ r₀) s
+'PEGP.lwrRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrRemainderBound (V : ℝ → ℝ) (r₀ ε : ℝ) (ρ : PEGP.Field) (s : PEGP.Site)
+  (hq : DifferentiableAt ℝ (PEGP.flux V) (ρ s)) (hx : DifferentiableAt ℝ (fun x => ρ (x, s.2)) s.1)
+  (hc : |deriv (PEGP.flux V) (ρ s) - PEGP.lam0 V r₀| ≤ ε) (hd : |PEGP.dx (PEGP.perturb ρ r₀) s| ≤ ε) :
+  |PEGP.dt ρ s + PEGP.dx (fun y => PEGP.flux V (ρ y)) s -
+        (PEGP.dt (PEGP.perturb ρ r₀) s + PEGP.lam0 V r₀ * PEGP.dx (PEGP.perturb ρ r₀) s)| ≤
+    ε ^ 2
+'PEGP.lwrRemainderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC9 (V : ℝ → ℝ) (r₀ : ℝ) (ρ : PEGP.Field) (s : PEGP.Site) (hx : DifferentiableAt ℝ (fun x => ρ (x, s.2)) s.1) :
+  PEGP.adv (PEGP.lam0 V r₀) (PEGP.perturb ρ r₀) s =
+      PEGP.dt (PEGP.perturb ρ r₀) s + PEGP.lam0 V r₀ * PEGP.dx (PEGP.perturb ρ r₀) s ∧
+    (PEGP.dt ρ s + PEGP.dx (fun y => PEGP.linFlux V r₀ (ρ y)) s = 0 ↔
+      PEGP.adv (PEGP.lam0 V r₀) (PEGP.perturb ρ r₀) s = 0)
+'PEGP.eqC9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC10 (σ lx lt : ℝ) (s z : PEGP.Site) :
+  PEGP.se σ lx lt s z = σ ^ 2 * Real.exp (-(s.1 - z.1) ^ 2 / (2 * lx ^ 2) - (s.2 - z.2) ^ 2 / (2 * lt ^ 2))
+'PEGP.eqC10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC11 (s : PEGP.Site) : s = (s.1, s.2)
+'PEGP.eqC11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC12 (c : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.lwrKernel c k s z =
+    PEGP.dt (fun y => PEGP.dt (k y) z) s + c * PEGP.dt (fun y => PEGP.dx (k y) z) s +
+        c * PEGP.dx (fun y => PEGP.dt (k y) z) s +
+      c ^ 2 * PEGP.dx (fun y => PEGP.dx (k y) z) s
+'PEGP.eqC12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.transformedLWR.{u_1} {H : Type u_1} [NormedAddCommGroup H] [NormedSpace ℝ H] (l₁ l₂ : ℝ)
+  (F : Fin 2 → PEGP.Site → H) (s : PEGP.Site) :
+  PEGP.transformed l₁ l₂ 0 0 F s 0 = PEGP.jet (F 0) s 1 + l₁ • PEGP.jet (F 0) s 2 ∧
+    PEGP.transformed l₁ l₂ 0 0 F s 1 = PEGP.jet (F 1) s 1 + l₂ • PEGP.jet (F 1) s 2
+'PEGP.transformedLWR' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.structuredLWR (l₁ l₂ : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.structured l₁ l₂ 0 0 k s z 0 0 = PEGP.lwrKernel l₁ k s z ∧
+    PEGP.structured l₁ l₂ 0 0 k s z 1 1 = PEGP.lwrKernel l₂ k s z ∧
+      PEGP.structured l₁ l₂ 0 0 k s z 0 1 = 0 ∧ PEGP.structured l₁ l₂ 0 0 k s z 1 0 = 0
+'PEGP.structuredLWR' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC13 (c σ lx lt : ℝ) (s z : PEGP.Site) :
+  PEGP.lwrKernel c (PEGP.se σ lx lt) s z =
+    (1 / lt ^ 2 + c ^ 2 / lx ^ 2 - ((s.2 - z.2) / lt ^ 2 + c * (s.1 - z.1) / lx ^ 2) ^ 2) * PEGP.se σ lx lt s z
+'PEGP.eqC13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrCovariance.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U)
+  (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ)) (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (l₁ l₂ : ℝ) (s z : PEGP.Site) (hs : s ∈ U) (hz : z ∈ U) :
+  ProbabilityTheory.covariance (↑↑(PEGP.transformed l₁ l₂ 0 0 F s 0)) (↑↑(PEGP.transformed l₁ l₂ 0 0 F z 0)) μ =
+      PEGP.lwrKernel l₁ (PEGP.se σ lx lt) s z ∧
+    ProbabilityTheory.covariance (↑↑(PEGP.transformed l₁ l₂ 0 0 F s 1)) (↑↑(PEGP.transformed l₁ l₂ 0 0 F z 1)) μ =
+      PEGP.lwrKernel l₂ (PEGP.se σ lx lt) s z
+'PEGP.lwrCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrKernelPSD.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U)
+  (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ)) (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (l₁ l₂ : ℝ) {n : ℕ} (p : Fin n → PEGP.Site) (hp : ∀ (i : Fin n), p i ∈ U) (a : Fin n → ℝ) :
+  0 ≤ ∑ i, ∑ j, a i * a j * PEGP.lwrKernel l₁ (PEGP.se σ lx lt) (p i) (p j)
+'PEGP.lwrKernelPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC14.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (wf cf cb : ℝ) (s : PEGP.Site) :
+  PEGP.zRho μ wf cf cb F s =
+    √wf • (PEGP.jet (F 0) s 1 + cf • PEGP.jet (F 0) s 2) + √(1 - wf) • (PEGP.jet (F 1) s 1 + -cb • PEGP.jet (F 1) s 2)
+'PEGP.eqC14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC15.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (wf cf cb : ℝ) (hw0 : 0 ≤ wf) (hw1 : wf ≤ 1) (s z : PEGP.Site) (hs : s ∈ U) (hz : z ∈ U) :
+  ProbabilityTheory.covariance (↑↑(PEGP.zRho μ wf cf cb F s)) (↑↑(PEGP.zRho μ wf cf cb F z)) μ =
+      PEGP.kMix wf cf cb (PEGP.se σ lx lt) s z ∧
+    PEGP.kMix wf cf cb (PEGP.se σ lx lt) s z =
+      wf * PEGP.lwrKernel cf (PEGP.se σ lx lt) s z + (1 - wf) * PEGP.lwrKernel (-cb) (PEGP.se σ lx lt) s z
+'PEGP.eqC15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.kMixPSD.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U)
+  (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ)) (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (wf cf cb : ℝ) (hw0 : 0 ≤ wf) (hw1 : wf ≤ 1) {n : ℕ} (p : Fin n → PEGP.Site) (hp : ∀ (i : Fin n), p i ∈ U)
+  (a : Fin n → ℝ) : 0 ≤ ∑ i, ∑ j, a i * a j * PEGP.kMix wf cf cb (PEGP.se σ lx lt) (p i) (p j)
+'PEGP.kMixPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC16 (kmix : PEGP.ScalarKernel) (γ : ℝ) (kr kv : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.kTotLWR kmix γ kr kv s z = kmix s z • Matrix.vecMulVec (PEGP.bVec γ) (PEGP.bVec γ) + !![kr s z, 0; 0, kv s z]
+'PEGP.eqC16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrStructuredCoupling.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (γ : ℝ)
+  (Z : PEGP.Site → ↥(PEGP.RV μ)) (s : PEGP.Site) : PEGP.bVec γ 1 • Z s = γ • PEGP.bVec γ 0 • Z s
+'PEGP.lwrStructuredCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrTotalCovariance.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (γ : ℝ) (Z : PEGP.Site → ↥(PEGP.RV μ)) (R : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (kmix kr kv : PEGP.ScalarKernel) (s z : PEGP.Site)
+  (hZ : ProbabilityTheory.covariance (↑↑(Z s)) (↑↑(Z z)) μ = kmix s z)
+  (hR : ∀ (i j : Fin 2), ProbabilityTheory.covariance (↑↑(R i s)) (↑↑(R j z)) μ = !![kr s z, 0; 0, kv s z] i j)
+  (hZR : ∀ (j : Fin 2), ProbabilityTheory.covariance (↑↑(Z s)) (↑↑(R j z)) μ = 0)
+  (hRZ : ∀ (i : Fin 2), ProbabilityTheory.covariance (↑↑(R i s)) (↑↑(Z z)) μ = 0) (i j : Fin 2) :
+  ProbabilityTheory.covariance (↑↑(PEGP.lwrOutput μ γ Z R s i)) (↑↑(PEGP.lwrOutput μ γ Z R z j)) μ =
+    PEGP.kTotLWR kmix γ kr kv s z i j
+'PEGP.lwrTotalCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.standardizedCoupling (γ sr sv : ℝ) (hr : sr ≠ 0) (hv : sv ≠ 0) :
+  (Matrix.diagonal ![sr, sv])⁻¹ = Matrix.diagonal ![sr⁻¹, sv⁻¹] ∧
+    (Matrix.diagonal ![sr⁻¹, sv⁻¹]).mulVec (PEGP.bVec γ) = sr⁻¹ • ![1, γ * sr / sv]
+'PEGP.standardizedCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC17 (D : PEGP.Mat) (m : PEGP.Vec) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  PEGP.mean (PEGP.marginal D q (MeasureTheory.Measure.dirac m)) = m + Matrix.mulVec D (PEGP.mean q)
+'PEGP.eqC17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC18 (D : PEGP.Mat) (m : PEGP.Vec) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  PEGP.cov (PEGP.marginal D q (MeasureTheory.Measure.dirac m)) = D * PEGP.cov q * Matrix.transpose D
+'PEGP.eqC18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqC19 (D : PEGP.Mat) (m : PEGP.Vec) (q ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] :
+  PEGP.cov (PEGP.marginal D (PEGP.marginal 1 q ν) (MeasureTheory.Measure.dirac m)) =
+    D * (PEGP.cov q + PEGP.cov ν) * Matrix.transpose D
+'PEGP.eqC19' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD1 {n : ℕ} (loc : Fin n → PEGP.Site) (d : Fin n → Fin 2) (f : PEGP.State) :
+  PEGP.obsEval loc d f = fun j => f (loc j) (d j)
+'PEGP.eqD1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD2 {n : ℕ} (sy : Fin 2 → ℝ) (d : Fin n → Fin 2) (h : ∀ (i : Fin 2), 0 < sy i ^ 2) :
+  (PEGP.noiseCov sy d = Matrix.diagonal fun j => sy (d j) ^ 2) ∧ (PEGP.noiseCov sy d).PosDef
+'PEGP.eqD2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD3 {n : ℕ} (K : PEGP.BlockKernel) (loc : Fin n → PEGP.Site) (d : Fin n → Fin 2) (j k : Fin n) :
+  PEGP.kObs K loc d j k = K (loc j) (loc k) (d j) (d k)
+'PEGP.eqD3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD5.{u_1, u_2} {H : Type u_1} {V : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (T : H →L[ℝ] V) (h₀ : H) :
+  ∃ h,
+    T h = T h₀ ∧
+      h ∈ (LinearMap.ker T)ᗮ ∧ ‖h‖ = ⨅ h', ‖↑h'‖ ∧ ∀ (h' : H), T h' = T h₀ → ‖h‖ ≤ ‖h'‖ ∧ (‖h'‖ = ‖h‖ → h' = h)
+'PEGP.eqD5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD4.{u_1, u_2, u_3} {H₁ : Type u_1} {H₂ : Type u_2} {V : Type u_3} [NormedAddCommGroup H₁]
+  [InnerProductSpace ℝ H₁] [CompleteSpace H₁] [NormedAddCommGroup H₂] [InnerProductSpace ℝ H₂] [CompleteSpace H₂]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (A : H₁ →L[ℝ] V) (C : H₂ →L[ℝ] V) (a₀ : H₁) (b₀ : H₂) :
+  ∃ a b,
+    A a + C b = A a₀ + C b₀ ∧
+      (∀ (a' : H₁) (b' : H₂), A a' + C b' = A a₀ + C b₀ → ‖a‖ ^ 2 + ‖b‖ ^ 2 ≤ ‖a'‖ ^ 2 + ‖b'‖ ^ 2) ∧
+        ‖a‖ ^ 2 + ‖b‖ ^ 2 = (⨅ x, ‖↑x‖) ^ 2 + (⨅ y, ‖↑y‖) ^ 2 ∧
+          ∀ (a' : H₁) (b' : H₂), A a' + C b' = A a₀ + C b₀ → ‖a‖ ^ 2 + ‖b‖ ^ 2 ≤ (⨅ x, ‖↑x‖) ^ 2 + (⨅ y, ‖↑y‖) ^ 2
+'PEGP.eqD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.kObsGram.{u_1, u_2} {H : Type u_1} {G : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℝ G] {n : ℕ} (φ : Fin 2 → PEGP.Site → H) (ψ : Fin 2 → PEGP.Site → G)
+  (loc : Fin n → PEGP.Site) (d : Fin n → Fin 2) :
+  PEGP.kObs (PEGP.total (PEGP.featureKernel φ) (PEGP.featureKernel ψ)) loc d =
+    (Matrix.gram ℝ fun j => φ (d j) (loc j)) + Matrix.gram ℝ fun j => ψ (d j) (loc j)
+'PEGP.kObsGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.obsRepresenter.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {n : ℕ}
+  (φ : Fin 2 → PEGP.Site → H) (loc : Fin n → PEGP.Site) (d : Fin n → Fin 2) (h : H) (j : Fin n) :
+  PEGP.obsEval loc d (PEGP.featureField φ h) j = inner ℝ (φ (d j) (loc j)) h
+'PEGP.obsRepresenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD6.{u_1, u_2} {H : Type u_1} {G : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℝ G] {n : ℕ} (φ : Fin 2 → PEGP.Site → H) (ψ : Fin 2 → PEGP.Site → G) (loc : Fin n → PEGP.Site)
+  (d : Fin n → Fin 2) (y : Fin n → ℝ) (sy : Fin 2 → ℝ) (hs : ∀ (i : Fin 2), 0 < sy i ^ 2) :
+  have c :=
+    (PEGP.kObs (PEGP.total (PEGP.featureKernel φ) (PEGP.featureKernel ψ)) loc d + PEGP.noiseCov sy d)⁻¹.mulVec y;
+  (∀ (s : PEGP.Site) (i : Fin 2),
+      PEGP.featureField φ (∑ j, c j • φ (d j) (loc j)) s i = ∑ j, PEGP.featureKernel φ s (loc j) i (d j) * c j) ∧
+    (∀ (s : PEGP.Site) (i : Fin 2),
+        PEGP.featureField ψ (∑ j, c j • ψ (d j) (loc j)) s i = ∑ j, PEGP.featureKernel ψ s (loc j) i (d j) * c j) ∧
+      ∀ (f' : H) (g' : G),
+        PEGP.objective (fun j => φ (d j) (loc j)) (fun j => ψ (d j) (loc j)) y (fun j => sy (d j) ^ 2)
+              (∑ j, c j • φ (d j) (loc j)) (∑ j, c j • ψ (d j) (loc j)) ≤
+            PEGP.objective (fun j => φ (d j) (loc j)) (fun j => ψ (d j) (loc j)) y (fun j => sy (d j) ^ 2) f' g' ∧
+          (PEGP.objective (fun j => φ (d j) (loc j)) (fun j => ψ (d j) (loc j)) y (fun j => sy (d j) ^ 2)
+                (∑ j, c j • φ (d j) (loc j)) (∑ j, c j • ψ (d j) (loc j)) =
+              PEGP.objective (fun j => φ (d j) (loc j)) (fun j => ψ (d j) (loc j)) y (fun j => sy (d j) ^ 2) f' g' ↔
+            f' = ∑ j, c j • φ (d j) (loc j) ∧ g' = ∑ j, c j • ψ (d j) (loc j))
+'PEGP.eqD6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD7.{u_1, u_2, u_3} {H : Type u_1} {G : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℝ G] {I : Type u_3} [Fintype I] [DecidableEq I] (k : I → H) (l : I → G)
+  (y dd : I → ℝ) (hd : ∀ (i : I), 0 < dd i) (f : H) (g : G) :
+  (∀ (f' : H) (g' : G), PEGP.objective k l y dd f g ≤ PEGP.objective k l y dd f' g') ↔
+    f = ∑ i, ((y i - inner ℝ (k i) f - inner ℝ (l i) g) / dd i) • k i ∧
+      g = ∑ i, ((y i - inner ℝ (k i) f - inner ℝ (l i) g) / dd i) • l i
+'PEGP.eqD7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD11 (P Pinv V : ℝ → ℝ) (τ : ℝ) (w : PEGP.State) (s : PEGP.Site) (i : Fin 2) :
+  PEGP.nonlinear P Pinv V τ w s i =
+    PEGP.dt (fun z => w z i) s +
+        PEGP.branch (w s 1) (PEGP.speedTwo P (Pinv (w s 0 - w s 1)) (w s 1)) i * PEGP.dx (fun z => w z i) s -
+      (V (Pinv (w s 0 - w s 1)) - w s 1) / τ
+'PEGP.eqD11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.taylorLagrange {ψ ψ' ψ2 : ℝ → ℝ} {z₀ e M h : ℝ} (h1 : ∀ (z : ℝ), |z - z₀| ≤ e → HasDerivAt ψ (ψ' z) z)
+  (h2 : ∀ (z : ℝ), |z - z₀| ≤ e → HasDerivAt ψ' (ψ2 z) z) (hM : ∀ (z : ℝ), |z - z₀| ≤ e → |ψ2 z| ≤ M) (hh : |h| ≤ e) :
+  |ψ (z₀ + h) - ψ z₀ - ψ' z₀ * h| ≤ M / 2 * h ^ 2
+'PEGP.taylorLagrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD13 {ψ ψ2 : ℝ → ℝ} {z₀ e M v₀ α : ℝ} (h1 : ∀ (z : ℝ), |z - z₀| ≤ e → HasDerivAt ψ (deriv ψ z) z)
+  (h2 : ∀ (z : ℝ), |z - z₀| ≤ e → HasDerivAt (deriv ψ) (ψ2 z) z) (hM : ∀ (z : ℝ), |z - z₀| ≤ e → |ψ2 z| ≤ M)
+  (hv : ψ z₀ = v₀) (hα : deriv ψ z₀ = α) (dw₁ dw₂ : ℝ) (hdz : |dw₁ - dw₂| ≤ e) :
+  ψ (z₀ + (dw₁ - dw₂)) - v₀ - dw₂ = α * dw₁ - PEGP.beta α * dw₂ + (ψ (z₀ + (dw₁ - dw₂)) - v₀ - α * (dw₁ - dw₂)) ∧
+    |ψ (z₀ + (dw₁ - dw₂)) - v₀ - α * (dw₁ - dw₂)| ≤ M / 2 * (dw₁ - dw₂) ^ 2
+'PEGP.eqD13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD12 {P V : ℝ → ℝ} {r τ : ℝ} (hP : ContDiffAt ℝ 2 P r) (hV : ContDiffAt ℝ 2 V r) (hp : 0 < deriv P r) (ht : 0 < τ)
+  (X : Set PEGP.Site) (ε₀ Lip M : ℝ) (ψ2 : ℝ → ℝ) (hL : 0 ≤ Lip)
+  (hψ1 :
+    ∀ (z : ℝ),
+      |z - P r| ≤ 2 * ε₀ →
+        HasDerivAt (V ∘ ↑(PEGP.pressureChart hP hp).symm) (deriv (V ∘ ↑(PEGP.pressureChart hP hp).symm) z) z)
+  (hψ2 : ∀ (z : ℝ), |z - P r| ≤ 2 * ε₀ → HasDerivAt (deriv (V ∘ ↑(PEGP.pressureChart hP hp).symm)) (ψ2 z) z)
+  (hM : ∀ (z : ℝ), |z - P r| ≤ 2 * ε₀ → |ψ2 z| ≤ M)
+  (hLip :
+    ∀ (i : Fin 2) (w : PEGP.Vec),
+      |w 0 - PEGP.equilibrium P V r 0| ≤ ε₀ →
+        |w 1 - PEGP.equilibrium P V r 1| ≤ ε₀ →
+          |PEGP.branch (w 1) (PEGP.speedTwo P (↑(PEGP.pressureChart hP hp).symm (w 0 - w 1)) (w 1)) i -
+                PEGP.branch (V r) (PEGP.speedTwo P r (V r)) i| ≤
+            Lip * max |w 0 - PEGP.equilibrium P V r 0| |w 1 - PEGP.equilibrium P V r 1|)
+  (ε : ℝ) (hε : 0 ≤ ε) (he : ε ≤ ε₀) (W : PEGP.State) (hW : ∀ s ∈ X, ∀ (i : Fin 2), |W s i| ≤ ε)
+  (hx : ∀ s ∈ X, ∀ (i : Fin 2), |PEGP.dx (fun z => W z i) s| ≤ ε) :
+  have Pinv := (PEGP.pressureChart hP hp).symm;
+  have ψ := V ∘ ↑Pinv;
+  have w := fun s => PEGP.equilibrium P V r + W s;
+  have R := PEGP.nonlinear P (↑Pinv) V τ w - PEGP.linearAt P V r τ W;
+  PEGP.nonlinear P (↑Pinv) V τ w = PEGP.linearAt P V r τ W + R ∧
+    (∀ (s : PEGP.Site) (i : Fin 2),
+        R s i =
+          (PEGP.branch (w s 1) (PEGP.speedTwo P (↑Pinv (w s 0 - w s 1)) (w s 1)) i -
+                PEGP.branch (V r) (PEGP.speedTwo P r (V r)) i) *
+              PEGP.dx (fun z => W z i) s -
+            (ψ (P r + (W s 0 - W s 1)) - V r - PEGP.alpha V P r * (W s 0 - W s 1)) / τ) ∧
+      ∀ s ∈ X, ∀ (i : Fin 2), |R s i| ≤ (Lip + 2 / τ * M) * ε ^ 2
+'PEGP.eqD12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrKernelSub (c : ℝ) (g : PEGP.Field) (s z : PEGP.Site) :
+  PEGP.lwrKernel c (fun y z => g (y - z)) s z =
+    -(PEGP.dt (PEGP.dt g) (s - z) + c * PEGP.dt (PEGP.dx g) (s - z) + c * PEGP.dx (PEGP.dt g) (s - z) +
+        c ^ 2 * PEGP.dx (PEGP.dx g) (s - z))
+'PEGP.lwrKernelSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.residualVarianceKernel (σ lx lt c : ℝ) (s : PEGP.Site) :
+  PEGP.lwrKernel c (PEGP.lwrKernel c (PEGP.se σ lx lt)) s s = 3 * σ ^ 2 * (1 / lt ^ 2 + c ^ 2 / lx ^ 2) ^ 2
+'PEGP.residualVarianceKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD10.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (σ lx lt l₁ l₂ : ℝ) (U : Set PEGP.Site) (hu : IsOpen U) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (s : PEGP.Site) (hs : s ∈ U) (i : Fin 2) :
+  ProbabilityTheory.variance (↑↑(PEGP.transformed l₁ l₂ 0 0 (fun r z => PEGP.transformed l₁ l₂ 0 0 F z r) s i)) μ =
+      PEGP.lwrKernel (PEGP.branch l₁ l₂ i) (PEGP.lwrKernel (PEGP.branch l₁ l₂ i) (PEGP.se σ lx lt)) s s ∧
+    ProbabilityTheory.variance (↑↑(PEGP.transformed l₁ l₂ 0 0 (fun r z => PEGP.transformed l₁ l₂ 0 0 F z r) s i)) μ =
+      3 * σ ^ 2 * (1 / lt ^ 2 + PEGP.branch l₁ l₂ i ^ 2 / lx ^ 2) ^ 2
+'PEGP.eqD10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE1 (Δt Δx τ : ℝ) (Λ C : PEGP.Mat) (W : ℕ → ℕ → PEGP.Vec) (i j : ℕ) :
+  PEGP.Lh Δt Δx τ Λ C W i j =
+    (2 * Δt)⁻¹ • (W (i + 1) j - W (i - 1) j) + Matrix.mulVec Λ ((2 * Δx)⁻¹ • (W i (j + 1) - W i (j - 1))) -
+      τ⁻¹ • Matrix.mulVec C (W i j)
+'PEGP.eqE1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.centralDifference {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+  Filter.Tendsto (fun h => (f (x + h) - f (x - h)) / (2 * h)) (nhdsWithin 0 {0}ᶜ) (nhds f')
+'PEGP.centralDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE2.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (c : ℝ) (hc : c ≠ 0) (L : Matrix ι κ ℝ)
+  (z : κ → ℝ) : (c • L).mulVec z = 0 ↔ L.mulVec z = 0
+'PEGP.eqE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.scaledState.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (s : ℝ) (hs : s ≠ 0)
+  (L : Matrix ι κ ℝ) (W : κ → ℝ) : L.mulVec (s⁻¹ • W) = 0 ↔ L.mulVec W = 0
+'PEGP.scaledState' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.rowCount (nt nx : ℕ) : Fintype.card (Fin (nt - 2) × Fin (nx - 2) × Fin 2) = 2 * (nt - 2) * (nx - 2)
+'PEGP.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE3.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq κ] (A : Matrix ι κ ℝ)
+  (h : A.rank = Fintype.card ι) : Module.finrank ℝ ↥(LinearMap.ker A.mulVecLin) = Fintype.card κ - Fintype.card ι
+'PEGP.eqE3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.nullDimension (nt nx : ℕ) (ht : 2 ≤ nt) (hx : 2 ≤ nx) :
+  2 * (nt * nx) - 2 * ((nt - 2) * (nx - 2)) = 4 * (nt + nx - 2) ∧
+    nt * nx - (nt - 2) * (nx - 2) = 2 * (nt + nx) - 4 ∧ 4 * (nt + nx - 2) = 2 * (nt * nx - (nt - 2) * (nx - 2))
+'PEGP.nullDimension' depends on axioms: [propext, Quot.sound]
+PEGP.nullDimensions :
+  2 * (118 * 20) - 2 * (116 * 18) = 544 ∧
+    2 * (262 * 30) - 2 * (260 * 28) = 1160 ∧
+      2 * (90 * 44) - 2 * (88 * 42) = 528 ∧
+        4 * (118 + 20 - 2) = 544 ∧
+          4 * (262 + 30 - 2) = 1160 ∧
+            4 * (90 + 44 - 2) = 528 ∧
+              118 * 20 - 116 * 18 = 272 ∧
+                262 * 30 - 260 * 28 = 580 ∧
+                  90 * 44 - 88 * 42 = 264 ∧
+                    2 * (118 + 20) - 4 = 272 ∧ 2 * (262 + 30) - 4 = 580 ∧ 2 * (90 + 44) - 4 = 264
+'PEGP.nullDimensions' depends on axioms: [propext]
+PEGP.zeroSingular.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℝ) (v : κ → ℝ)
+  (h : (A.transpose * A).mulVec v = 0) : A.mulVec v = 0
+'PEGP.zeroSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE4.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Fintype T] [Fintype X] [DecidableEq T] [DecidableEq X]
+  (Kt : Matrix T T ℝ) (Kx : Matrix X X ℝ) (η : ℝ) :
+  PEGP.priorK Kt Kx η =
+    Matrix.fromBlocks (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Kt Kx) 0 0
+        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Kt Kx) +
+      η • 1
+'PEGP.eqE4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.priorBlocks.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Fintype T] [Fintype X] [DecidableEq T] [DecidableEq X]
+  (Kt : Matrix T T ℝ) (Kx : Matrix X X ℝ) (η : ℝ) :
+  PEGP.priorK Kt Kx η =
+    Matrix.fromBlocks (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Kt Kx + η • 1) 0 0
+      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Kt Kx + η • 1)
+'PEGP.priorBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.priorInverse.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Fintype T] [Fintype X] [DecidableEq T] [DecidableEq X]
+  (Qt : Matrix T T ℝ) (Qx : Matrix X X ℝ) (et : T → ℝ) (ex : X → ℝ) (η : ℝ) (ht : Qt.transpose * Qt = 1)
+  (hx : Qx.transpose * Qx = 1) (ht' : Qt * Qt.transpose = 1) (hx' : Qx * Qx.transpose = 1)
+  (hne : ∀ (a : T) (b : X), et a * ex b + η ≠ 0) :
+  have Kt := Qt * Matrix.diagonal et * Qt.transpose;
+  have Kx := Qx * Matrix.diagonal ex * Qx.transpose;
+  have N :=
+    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Qt Qx * Matrix.diagonal fun p => 1 / (et p.1 * ex p.2 + η)) *
+      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Qt Qx).transpose;
+  (PEGP.priorK Kt Kx η)⁻¹ = Matrix.fromBlocks N 0 0 N
+'PEGP.priorInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.priorPosDef.{u_1, u_2} {T : Type u_1} {X : Type u_2} [Fintype T] [Fintype X] [DecidableEq T] [DecidableEq X]
+  (Kt : Matrix T T ℝ) (Kx : Matrix X X ℝ) (η : ℝ) (ht : Kt.PosSemidef) (hx : Kx.PosSemidef) (hη : 0 < η) :
+  (PEGP.priorK Kt Kx η).PosDef
+'PEGP.priorPosDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.conditionalLaw {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {I J : Type}
+  [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q]
+  (X : E →L[ℝ] PEGP.Space I) (Y : E →L[ℝ] PEGP.Space J) (hx : ∀ (i : I), ∫ (z : E), (PEGP.coord X i) z ∂q = 0)
+  (hy : ∀ (j : J), ∫ (z : E), (PEGP.coord Y j) z ∂q = 0) (hu : IsUnit (PEGP.crossGram q X X).det) :
+  have A := PEGP.crossGram q Y X * (PEGP.crossGram q X X)⁻¹;
+  ∃ ν,
+    PEGP.normalLaw ν 0 (PEGP.crossGram q Y Y - A * (PEGP.crossGram q Y X).transpose) ∧
+      MeasureTheory.Measure.map (fun x => (x.1, A.mulVec x.1 + x.2)) ((MeasureTheory.Measure.map (⇑X) q).prod ν) =
+        MeasureTheory.Measure.map (fun z => (X z, Y z)) q
+'PEGP.conditionalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.crossLin {ι α β : Type} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+  (q : MeasureTheory.Measure (PEGP.Space ι)) [ProbabilityTheory.IsGaussian q] (A : Matrix α ι ℝ) (C : Matrix β ι ℝ) :
+  PEGP.crossGram q (PEGP.matMap A) (PEGP.matMap C) = A * PEGP.cov q * C.transpose
+'PEGP.crossLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.crossIdLin {ι β : Type} [Fintype ι] [DecidableEq ι] [Fintype β] [DecidableEq β]
+  (q : MeasureTheory.Measure (PEGP.Space ι)) [ProbabilityTheory.IsGaussian q] (C : Matrix β ι ℝ) :
+  PEGP.crossGram q (ContinuousLinearMap.id ℝ (PEGP.Space ι)) (PEGP.matMap C) = PEGP.cov q * C.transpose
+'PEGP.crossIdLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.linMean {ι α : Type} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
+  (q : MeasureTheory.Measure (PEGP.Space ι)) [ProbabilityTheory.IsGaussian q] (A : Matrix α ι ℝ) (hq : PEGP.mean q = 0)
+  (i : α) : ∫ (z : PEGP.Space ι), (PEGP.coord (PEGP.matMap A) i) z ∂q = 0
+'PEGP.linMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.linearLaw {ι α : Type} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
+  (q : MeasureTheory.Measure (PEGP.Space ι)) (S : Matrix ι ι ℝ) (h : PEGP.normalLaw q 0 S) (A : Matrix α ι ℝ) :
+  PEGP.normalLaw (MeasureTheory.Measure.map (⇑(PEGP.matMap A)) q) 0 (A * S * A.transpose)
+'PEGP.linearLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.nullSchur {ι δ ε : Type} [Fintype ι] [DecidableEq ι] [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+  (K : Matrix ι ι ℝ) (hK : IsUnit K.det) (B : Matrix ι δ ℝ) (P : Matrix ι ε ℝ) (hBB : B.transpose * B = 1)
+  (hPB : P.transpose * B = 0) (hC : B * B.transpose + P * P.transpose = 1) (hU : IsUnit (P.transpose * K * P).det) :
+  (B.transpose * K * B - B.transpose * K * P * (P.transpose * K * P)⁻¹ * (P.transpose * K * B)) *
+      (B.transpose * K⁻¹ * B) =
+    1
+'PEGP.nullSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE5 {ι δ ε : Type} [Fintype ι] [DecidableEq ι] [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+  (K : Matrix ι ι ℝ) (hK : K.PosDef) (B : Matrix ι δ ℝ) (P : Matrix ι ε ℝ) (hBB : B.transpose * B = 1)
+  (hPP : P.transpose * P = 1) (hPB : P.transpose * B = 0) (hC : B * B.transpose + P * P.transpose = 1)
+  (q : MeasureTheory.Measure (PEGP.Space ι)) (hq : PEGP.normalLaw q 0 K) :
+  have G := B.transpose * K⁻¹ * B;
+  have M := B.transpose * K * P * (P.transpose * K * P)⁻¹;
+  (∀ (z : ι → ℝ), B.mulVec (B.transpose.mulVec z) + P.mulVec (P.transpose.mulVec z) = z) ∧
+    ∃ ν,
+      PEGP.normalLaw ν 0 G⁻¹ ∧
+        MeasureTheory.Measure.map (fun x => (x.1, M.mulVec x.1 + x.2))
+              ((MeasureTheory.Measure.map (⇑(PEGP.matMap P.transpose)) q).prod ν) =
+            MeasureTheory.Measure.map (fun z => (P.transpose.mulVec z, B.transpose.mulVec z)) q ∧
+          ∃ c₀, ν = MeasureTheory.volume.withDensity fun c => ENNReal.ofReal (Real.exp (c₀ - c ⬝ᵥ G.mulVec c / 2))
+'PEGP.eqE5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE6 {ι δ : Type} [Fintype ι] [DecidableEq ι] [Fintype δ] [DecidableEq δ] {α : Type} [Fintype α] [DecidableEq α]
+  (G : Matrix δ δ ℝ) (B : Matrix ι δ ℝ) (A : Matrix α ι ℝ) (hAB : A * B = 0) (ν : MeasureTheory.Measure (PEGP.Space δ))
+  (hν : PEGP.normalLaw ν 0 G⁻¹) :
+  PEGP.normalLaw (MeasureTheory.Measure.map (⇑(PEGP.matMap B)) ν) 0 (B * G⁻¹ * B.transpose) ∧
+    ∀ (c : δ → ℝ), A.mulVec (B.mulVec c) = 0
+'PEGP.eqE6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.jidlingForm {ι δ : Type} [Fintype ι] [DecidableEq ι] [Fintype δ] [DecidableEq δ] {α : Type} [Fintype α]
+  [DecidableEq α] (G : Matrix δ δ ℝ) (hG : G.PosDef) (B : Matrix ι δ ℝ) (A : Matrix α ι ℝ) (hAB : A * B = 0)
+  (f : MeasureTheory.Measure (PEGP.Space δ)) (hf : PEGP.normalLaw f 0 1) :
+  A * (B * CFC.sqrt G⁻¹) = 0 ∧
+    B * CFC.sqrt G⁻¹ * (B * CFC.sqrt G⁻¹).transpose = B * G⁻¹ * B.transpose ∧
+      PEGP.normalLaw (MeasureTheory.Measure.map (⇑(PEGP.matMap (B * CFC.sqrt G⁻¹))) f) 0 (B * G⁻¹ * B.transpose)
+'PEGP.jidlingForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.conditionedCov {ι δ ε : Type} [Fintype ι] [DecidableEq ι] [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+  (K : Matrix ι ι ℝ) (hK : K.PosDef) (B : Matrix ι δ ℝ) (P : Matrix ι ε ℝ) (hBB : B.transpose * B = 1)
+  (hPP : P.transpose * P = 1) (hPB : P.transpose * B = 0) (hC : B * B.transpose + P * P.transpose = 1)
+  (A : Matrix ε ι ℝ) (hAB : A * B = 0) (hA : A.rank = Fintype.card ε) :
+  IsUnit (A * P).det ∧
+    (∀ (c : δ → ℝ) (e : ε → ℝ), A.mulVec (B.mulVec c + P.mulVec e) = 0 ↔ e = 0) ∧
+      B * (B.transpose * K⁻¹ * B)⁻¹ * B.transpose = K - K * A.transpose * (A * K * A.transpose)⁻¹ * A * K
+'PEGP.conditionedCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE7 (P : ℝ → ℝ) (sref ρ v ρ₀ v₀ : ℝ) : PEGP.scaledObs P sref ρ v ρ₀ v₀ = sref⁻¹ • ![v + P ρ - v₀ - P ρ₀, v - v₀]
+'PEGP.eqE7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.scaledObsInvariants (P : ℝ → ℝ) (sref ρ v ρ₀ v₀ : ℝ) :
+  PEGP.scaledObs P sref ρ v ρ₀ v₀ = sref⁻¹ • (![v + P ρ, v] - ![v₀ + P ρ₀, v₀])
+'PEGP.scaledObsInvariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.pressureInverse (κ : ℝ) (hκ : 0 < κ) :
+  (∀ (z : ℝ), 0 ≤ z → κ * √(2 * max z 0 / κ) ^ 2 / 2 = z) ∧ ∀ (ρ : ℝ), 0 ≤ ρ → √(2 * max (κ * ρ ^ 2 / 2) 0 / κ) = ρ
+'PEGP.pressureInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.woodbury {δ O : Type} [Fintype δ] [DecidableEq δ] [Fintype O] [DecidableEq O] (G : Matrix δ δ ℝ) (hG : G.PosDef)
+  (H : Matrix O δ ℝ) (σ : ℝ) (hσ : σ ≠ 0) :
+  G⁻¹ * H.transpose * (H * G⁻¹ * H.transpose + σ ^ 2 • 1)⁻¹ =
+      (σ ^ 2)⁻¹ • ((G + (σ ^ 2)⁻¹ • (H.transpose * H))⁻¹ * H.transpose) ∧
+    G⁻¹ - G⁻¹ * H.transpose * (H * G⁻¹ * H.transpose + σ ^ 2 • 1)⁻¹ * (G⁻¹ * H.transpose).transpose =
+      (G + (σ ^ 2)⁻¹ • (H.transpose * H))⁻¹
+'PEGP.woodbury' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE8 {δ O : Type} [Fintype δ] [DecidableEq δ] [Fintype O] [DecidableEq O] (G : Matrix δ δ ℝ) (hG : G.PosDef)
+  (H : Matrix O δ ℝ) (σ : ℝ) (hσ : σ ≠ 0) (ν : MeasureTheory.Measure (PEGP.Space δ))
+  (ξ : MeasureTheory.Measure (PEGP.Space O)) (hν : PEGP.normalLaw ν 0 G⁻¹) (hξ : PEGP.normalLaw ξ 0 (σ ^ 2 • 1)) :
+  ∃ κ,
+    PEGP.normalLaw κ 0 (G + (σ ^ 2)⁻¹ • (H.transpose * H))⁻¹ ∧
+      MeasureTheory.Measure.map
+          (fun x => (x.1, ((σ ^ 2)⁻¹ • ((G + (σ ^ 2)⁻¹ • (H.transpose * H))⁻¹ * H.transpose)).mulVec x.1 + x.2))
+          ((MeasureTheory.Measure.map (⇑(PEGP.obsMap H)) (ν.prod ξ)).prod κ) =
+        MeasureTheory.Measure.map (fun z => ((PEGP.obsMap H) z, z.1)) (ν.prod ξ)
+'PEGP.eqE8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE9 (l : ℝ) (u : PEGP.Field) (s : PEGP.Site) : PEGP.adv l u s = PEGP.dt u s + l * PEGP.dx u s
+'PEGP.eqE9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE10 (cf cb : ℝ) (u : PEGP.Field) (hu : ContDiff ℝ 2 u) (s : PEGP.Site) :
+  PEGP.adv cf (PEGP.adv (-cb) u) s =
+    PEGP.dt (PEGP.dt u) s + (cf - cb) * PEGP.dt (PEGP.dx u) s - cf * cb * PEGP.dx (PEGP.dx u) s
+'PEGP.eqE10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.mixedStencil (u : ℕ → ℕ → ℝ) (Δt Δx : ℝ) (ht : Δt ≠ 0) (hx : Δx ≠ 0) (i j : ℕ) :
+  (u (i + 1) (j + 1) - u (i + 1) (j - 1) - u (i - 1) (j + 1) + u (i - 1) (j - 1)) / (4 * Δt * Δx) =
+    ((u (i + 1) (j + 1) - u (i + 1) (j - 1)) / (2 * Δx) - (u (i - 1) (j + 1) - u (i - 1) (j - 1)) / (2 * Δx)) / (2 * Δt)
+'PEGP.mixedStencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE11 {O δ : Type} [Fintype O] [Fintype δ] (BO : Matrix O δ ℝ) (γ sr sv : ℝ) :
+  PEGP.lwrH BO γ sr sv = BO.fromRows ((γ * (sr / sv)) • BO)
+'PEGP.eqE11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.lwrObs {O δ : Type} [Fintype O] [Fintype δ] (BO : Matrix O δ ℝ) (γ sr sv rbar vbar : ℝ) (hr : sr ≠ 0) (hv : sv ≠ 0)
+  (c : δ → ℝ) :
+  (PEGP.lwrH BO γ sr sv).mulVec c =
+    Sum.elim (fun o => (rbar + sr * BO.mulVec c o - rbar) / sr) fun o => (vbar + γ * sr * BO.mulVec c o - vbar) / sv
+'PEGP.lwrObs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqE12.{u_1, u_2, u_3} {K : Type u_1} {T : Type u_2} {D : Type u_3} [Fintype K] [Nonempty K] [Fintype T] [Fintype D]
+  (y : K → EuclideanSpace ℝ T) (B : K → EuclideanSpace ℝ D →ₗ[ℝ] EuclideanSpace ℝ T) (N : ℝ) :
+  have err := fun k c => ‖y k - (B k) c‖ / √(2 * N);
+  (∃ k c, ⨅ k, ⨅ c, err k c = err k c ∧ ∀ (k' : K) (c' : EuclideanSpace ℝ D), err k c ≤ err k' c') ∧
+    ∀ (k : K) (c : EuclideanSpace ℝ D) (w₀ : EuclideanSpace ℝ T) (s : ℝ),
+      s ≠ 0 → ⨅ k, ⨅ c, err k c ≤ ‖w₀ + s • (B k) c - (w₀ + s • y k)‖ / (|s| * √(2 * N))
+'PEGP.eqE12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.relaxationLimit (V : ℝ → ℝ) (ρ v : ℝ) : Filter.Tendsto (PEGP.source V ρ v) Filter.atTop (nhds 0)
+'PEGP.relaxationLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.derivativeAlongCharacteristic (w : PEGP.Field) (x : ℝ → ℝ) (speed t : ℝ) (hx : HasDerivAt x speed t)
+  (hw : DifferentiableAt ℝ w (x t, t)) :
+  HasDerivAt (fun u => w (x u, u)) (PEGP.dt w (x t, t) + speed * PEGP.dx w (x t, t)) t
+'PEGP.derivativeAlongCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.characteristicConstant (w speed : PEGP.Field) (x : ℝ → ℝ) (I : Set ℝ) (hI : IsOpen I) (hc : IsPreconnected I)
+  (hx : ∀ t ∈ I, HasDerivAt x (speed (x t, t)) t) (hw : ∀ t ∈ I, DifferentiableAt ℝ w (x t, t))
+  (transport : ∀ t ∈ I, PEGP.dt w (x t, t) + speed (x t, t) * PEGP.dx w (x t, t) = 0) (t u : ℝ) (ht : t ∈ I)
+  (hu : u ∈ I) : w (x t, t) = w (x u, u)
+'PEGP.characteristicConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.branchTwoSlope {P ρ v : ℝ → ℝ} {dr dv : ℝ} (hρ : HasDerivAt ρ dr 0) (hv : HasDerivAt v dv 0)
+  (hp : DifferentiableAt ℝ (deriv P) (ρ 0)) :
+  HasDerivAt (fun e => PEGP.speedTwo P (ρ e) (v e)) (dv - (deriv P (ρ 0) + ρ 0 * deriv (deriv P) (ρ 0)) * dr) 0
+'PEGP.branchTwoSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.alignedSharesSum.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (phys residual : H)
+  (h : phys + residual ≠ 0) :
+  PEGP.alignedShare (phys + residual) phys + PEGP.alignedShare (phys + residual) residual = 1
+'PEGP.alignedSharesSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.featureProjectionCriterion.{u_1, u_2} {A : Type u_1} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [CompleteSpace H] (φ : A → H) (h g : H) :
+  let M := (Submodule.span ℝ (Set.range φ)).topologicalClosure;
+  (∀ (a : A), inner ℝ h (φ a) = inner ℝ g (φ a)) ↔ M.orthogonalProjection h = M.orthogonalProjection g
+'PEGP.featureProjectionCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.transformedMap.{u_1} {H : Type u_1} [NormedAddCommGroup H] [NormedSpace ℝ H] (T : H →L[ℝ] ℝ) (l m a b : ℝ)
+  (F : Fin 2 → PEGP.Site → H) (f : Fin 2 → PEGP.Field) (U : Set PEGP.Site) (hU : IsOpen U)
+  (h : ∀ (r : Fin 2), ∀ s ∈ U, T (F r s) = f r s) (s : PEGP.Site) (hs : s ∈ U)
+  (hd : ∀ (r : Fin 2), PEGP.partialsExist (F r) s) (i : Fin 2) :
+  T (PEGP.transformed l m a b F s i) = ∑ r, PEGP.applyEntry (PEGP.entries l m a b i r) (f r) s
+'PEGP.transformedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.positiveVarianceOfDerivatives.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (σ lx lt l m a b : ℝ) (ha : 0 < σ ^ 2) (hlx : 0 < lx) (hlt : 0 < lt)
+  (U : Set PEGP.Site) (hU : IsOpen U) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (hK :
+    ∀ (r i : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F r s)) (↑↑(F i z)) μ = if r = i then PEGP.se σ lx lt s z else 0)
+  (hF : ∀ s ∈ U, ∀ (r : Fin 2), PEGP.partialsExist (F r) s) (s : PEGP.Site) (hs : s ∈ U) (i : Fin 2)
+  (hZ : ∀ (r : Fin 2), PEGP.partialsExist (fun z => PEGP.transformed l m a b F z r) s) :
+  0 < ProbabilityTheory.variance (↑↑(PEGP.transformed l m a b (fun r z => PEGP.transformed l m a b F z r) s i)) μ
+'PEGP.positiveVarianceOfDerivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq76 (P : OpenPartialHomeomorph ℝ ℝ) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  have g := PEGP.inverseState ↑P.symm;
+  have J := PEGP.jac (deriv (↑P) (g (PEGP.mean q) 0));
+  PEGP.normalLaw (PEGP.deltaLaw g J q) (g (PEGP.mean q)) (J * PEGP.cov q * Matrix.transpose J)
+'PEGP.eq76' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq91 (P : OpenPartialHomeomorph ℝ ℝ) (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  have g := PEGP.inverseState ↑P.symm;
+  have J := PEGP.jac (deriv (↑P) (g (PEGP.mean q) 0));
+  ProbabilityTheory.variance (fun v => v 0) (PEGP.deltaLaw g J q) = J 0 ⬝ᵥ (PEGP.cov q).mulVec (J 0)
+'PEGP.eq91' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.residualSectionsDense (X : Set PEGP.Site) [CompactSpace ↑X] (hi : (interior X).Nonempty) (σ lx lt : ℝ)
+  (ha : 0 < σ ^ 2) (hlx : 0 < lx) (hlt : 0 < lt) : Dense ↑(Submodule.span ℝ (PEGP.sectionSE X σ lx lt '' X))
+'PEGP.residualSectionsDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.vectorResidualDense (X : Set PEGP.Site) [CompactSpace ↑X] (hi : (interior X).Nonempty) (σ lx lt : ℝ)
+  (ha : 0 < σ ^ 2) (hlx : 0 < lx) (hlt : 0 < lt) (S : Submodule ℝ (C(↑X, ℝ) × C(↑X, ℝ)))
+  (h₁ : ∀ z ∈ X, (PEGP.sectionSE X σ lx lt z, 0) ∈ S) (h₂ : ∀ z ∈ X, (0, PEGP.sectionSE X σ lx lt z) ∈ S) : Dense ↑S
+'PEGP.vectorResidualDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.totalFeatureDense.{u_1, u_2} {H : Type u_1} {G : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℝ G] (φ : Fin 2 → PEGP.Site → H) (ψ : Fin 2 → PEGP.Site → G)
+  (X : Set PEGP.Site) [CompactSpace ↑X] (hi : (interior X).Nonempty) (σ lx lt : ℝ) (ha : 0 < σ ^ 2) (hlx : 0 < lx)
+  (hlt : 0 < lt)
+  (hK : ∀ z ∈ X, ∀ s ∈ X, ∀ (i j : Fin 2), inner ℝ (ψ i z) (ψ j s) = if i = j then PEGP.se σ lx lt s z else 0) :
+  Dense ↑(PEGP.continuousFeatures X (PEGP.sumFeature φ ψ))
+'PEGP.totalFeatureDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq75 (P : OpenPartialHomeomorph ℝ ℝ) (w : PEGP.Vec) : PEGP.inverseState (↑P.symm) w = ![↑P.symm (w 0 - w 1), w 1]
+'PEGP.eq75' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.inverseVariation (P : OpenPartialHomeomorph ℝ ℝ) (w h : PEGP.Vec) (ht : w 0 - w 1 ∈ P.target)
+  (hd : DifferentiableAt ℝ (↑P) (↑P.symm (w 0 - w 1))) (hn : deriv (↑P) (↑P.symm (w 0 - w 1)) ≠ 0) (i : Fin 2) :
+  HasDerivAt (fun e => PEGP.inverseState (↑P.symm) (w + e • h) i)
+    (Matrix.mulVec (PEGP.jac (deriv (↑P) (↑P.symm (w 0 - w 1)))) h i) 0
+'PEGP.inverseVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq77 (P : OpenPartialHomeomorph ℝ ℝ) (r v : ℝ) (w : PEGP.Vec) :
+  ![r, v] + Matrix.mulVec (PEGP.jac (deriv (↑P) r)) (w - ![v + ↑P r, v]) =
+    ![r - ↑P r / deriv (↑P) r, 0] + Matrix.mulVec (PEGP.jac (deriv (↑P) r)) w
+'PEGP.eq77' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq79 {n m : ℕ} (gt obs : Finset (PEGP.Cell n m)) :
+  PEGP.evalCells gt obs = gt \ obs ∧ (PEGP.evalCells gt obs).card = (gt \ obs).card
+'PEGP.eq79' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq80 {n m : ℕ} (cells : Finset (PEGP.Cell n m)) (pred truth : PEGP.Cell n m → ℝ) :
+  PEGP.mae cells pred truth = 1 / ↑cells.card * ∑ i ∈ cells, |pred i - truth i|
+'PEGP.eq80' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq81 {n m : ℕ} (cells : Finset (PEGP.Cell n m)) (pred truth : PEGP.Cell n m → ℝ) :
+  PEGP.rmse cells pred truth = √(1 / ↑cells.card * ∑ i ∈ cells, (pred i - truth i) ^ 2)
+'PEGP.eq81' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq82 (r v p d : ℝ) (hr : 0 ≤ r) (hp : 0 < p) (ha : -1 ≤ d / p) (hb : d / p ≤ 0) :
+  v - r * p ≤ v + r * d ∧ v + r * d ≤ v
+'PEGP.eq82' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaFeature.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {K : Type u_3} [Fintype I] [Fintype J] [Fintype K]
+  (X : Matrix I J ℝ) (Y : Matrix I K ℝ) :
+  PEGP.cka X Y =
+    PEGP.frob ((PEGP.centered X).transpose * PEGP.centered Y) ^ 2 /
+      (PEGP.frob ((PEGP.centered X).transpose * PEGP.centered X) *
+        PEGP.frob ((PEGP.centered Y).transpose * PEGP.centered Y))
+'PEGP.ckaFeature' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.principalDegreesDef (σ : ℝ) : PEGP.principalDegrees σ = 180 / Real.pi * Real.arccos σ
+'PEGP.principalDegreesDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq86 (P : OpenPartialHomeomorph ℝ ℝ) (w : PEGP.Vec) : PEGP.inverseState (↑P.symm) w 1 = w 1
+'PEGP.eq86' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq87 (P : OpenPartialHomeomorph ℝ ℝ) (r v : ℝ) (hr : r ∈ P.source) : ↑P.symm (v + ↑P r - v) = r
+'PEGP.eq87' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq88 (S Λ : PEGP.Mat) : PEGP.plusNoise S Λ = S + Λ
+'PEGP.eq88' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq89 (P : OpenPartialHomeomorph ℝ ℝ) (m : PEGP.Vec) : PEGP.inverseState (↑P.symm) m 0 = ↑P.symm (m 0 - m 1)
+'PEGP.eq89' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq90 (q : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] :
+  ProbabilityTheory.variance (fun w => w 1) q = PEGP.cov q 1 1 ∧ ![0, 1] ⬝ᵥ (PEGP.cov q).mulVec ![0, 1] = PEGP.cov q 1 1
+'PEGP.eq90' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq92 (P : OpenPartialHomeomorph ℝ ℝ) (w h : PEGP.Vec) (ht : w 0 - w 1 ∈ P.target)
+  (hd : DifferentiableAt ℝ (↑P) (↑P.symm (w 0 - w 1))) (hn : deriv (↑P) (↑P.symm (w 0 - w 1)) ≠ 0) (i : Fin 2) :
+  deriv (fun e => PEGP.inverseState (↑P.symm) (w + e • h) i) 0 =
+    Matrix.mulVec (PEGP.jac (deriv (↑P) (↑P.symm (w 0 - w 1)))) h i
+'PEGP.eq92' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq93.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (μ scale : ℝ) (X E : Ω → ℝ) (hx : MeasureTheory.MemLp X 2 q) (he : MeasureTheory.MemLp E 2 q)
+  (hi : ProbabilityTheory.IndepFun X E q) :
+  ProbabilityTheory.variance (fun ω => μ + scale * (X ω + E ω)) q =
+    scale ^ 2 * (ProbabilityTheory.variance X q + ProbabilityTheory.variance E q)
+'PEGP.eq93' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq94.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (q : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure q]
+  (μ scale : ℝ) (X E : Ω → ℝ) (hx : MeasureTheory.MemLp X 2 q) (he : MeasureTheory.MemLp E 2 q)
+  (hi : ProbabilityTheory.IndepFun X E q) :
+  ProbabilityTheory.variance (fun ω => μ + scale * (X ω + E ω)) q =
+    scale ^ 2 * (ProbabilityTheory.variance X q + ProbabilityTheory.variance E q)
+'PEGP.eq94' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq95.{u_2} {ι : Type u_2} {l : Filter ι} (sr su nr nu : ℝ) {r u : ι → ℝ} (hr : Filter.Tendsto r l (nhds 0))
+  (hu : Filter.Tendsto u l (nhds 0)) :
+  Filter.Tendsto (fun i => sr ^ 2 * (r i + nr)) l (nhds (sr ^ 2 * nr)) ∧
+    Filter.Tendsto (fun i => su ^ 2 * (u i + nu)) l (nhds (su ^ 2 * nu))
+'PEGP.eq95' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.firstVariation {P V : ℝ → ℝ} {r τ : ℝ} (hP : ContDiffAt ℝ 2 P r) (hV : ContDiffAt ℝ 2 V r) (hp : 0 < deriv P r)
+  (W : PEGP.State) (s : PEGP.Site) (i : Fin 2) :
+  HasDerivAt
+    (fun e => PEGP.nonlinear P (↑(PEGP.pressureChart hP hp).symm) V τ (fun z => PEGP.equilibrium P V r + e • W z) s i)
+    (PEGP.linearAt P V r τ W s i) 0
+'PEGP.firstVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq36 {P V : ℝ → ℝ} {r τ : ℝ} (hP : ContDiffAt ℝ 2 P r) (hV : ContDiffAt ℝ 2 V r) (hp : 0 < deriv P r)
+  (W : PEGP.State) (s : PEGP.Site) :
+  (∀ (i : Fin 2),
+      deriv
+          (fun e =>
+            PEGP.nonlinear P (↑(PEGP.pressureChart hP hp).symm) V τ (fun z => PEGP.equilibrium P V r + e • W z) s i)
+          0 =
+        0) ↔
+    PEGP.adv (V r) (fun z => W z 0) s = 1 / τ * (PEGP.alpha V P r * W s 0 - PEGP.beta (PEGP.alpha V P r) * W s 1) ∧
+      PEGP.adv (PEGP.speedTwo P r (V r)) (fun z => W z 1) s =
+        1 / τ * (PEGP.alpha V P r * W s 0 - PEGP.beta (PEGP.alpha V P r) * W s 1)
+'PEGP.eq36' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.seFeaturePartials.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  (φ : Fin 2 → PEGP.Site → H) (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U)
+  (h : ∀ (i : Fin 2), ∀ s ∈ U, ∀ z ∈ U, inner ℝ (φ i s) (φ i z) = PEGP.se σ lx lt s z) (s : PEGP.Site) (hs : s ∈ U)
+  (i : Fin 2) : PEGP.partialsExist (φ i) s
+'PEGP.seFeaturePartials' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.seProcessPartials.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U)
+  (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ)) (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (s : PEGP.Site) (hs : s ∈ U) (i : Fin 2) : PEGP.partialsExist (F i) s
+'PEGP.seProcessPartials' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq48.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (l m a b σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (s z : PEGP.Site) (hs : s ∈ U) (hz : z ∈ U) (i j : Fin 2) :
+  ProbabilityTheory.covariance (↑↑(PEGP.transformed l m a b F s i)) (↑↑(PEGP.transformed l m a b F z j)) μ =
+    PEGP.structured l m a b (PEGP.se σ lx lt) s z i j
+'PEGP.eq48' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq57.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (l m a b σ lx lt : ℝ) (U : Set PEGP.Site) (hu : IsOpen U) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ))
+  (h0 : ∀ (i : Fin 2), ∀ s ∈ U, ∫ (w : Ω), ↑↑(F i s) w ∂μ = 0)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U,
+        ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then PEGP.se σ lx lt s z else 0)
+  (ha : 0 < σ ^ 2) (hlx : 0 < lx) (hlt : 0 < lt) (s : PEGP.Site) (hs : s ∈ U) (i : Fin 2) :
+  0 < ProbabilityTheory.variance (↑↑(PEGP.transformed l m a b (fun r z => PEGP.transformed l m a b F z r) s i)) μ
+'PEGP.eq57' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.centerLaw {I : Type} [Fintype I] [DecidableEq I] (q : MeasureTheory.Measure (PEGP.Space I)) (v : PEGP.Space I)
+  (S : Matrix I I ℝ) (h : PEGP.normalLaw q v S) : PEGP.normalLaw (MeasureTheory.Measure.map (fun x => x - v) q) 0 S
+'PEGP.centerLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.normalLogPdf_measurable {I : Type} [Fintype I] [DecidableEq I] (v : PEGP.Space I) (S : Matrix I I ℝ) :
+  Measurable (PEGP.normalLogPdf v S)
+'PEGP.normalLogPdf_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.gaussianDensity {I : Type} [Fintype I] [DecidableEq I] (q : MeasureTheory.Measure (PEGP.Space I))
+  (v : PEGP.Space I) (S : Matrix I I ℝ) (h : PEGP.normalLaw q v S) (hs : S.PosDef) :
+  q = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (Real.exp (PEGP.normalLogPdf v S x))
+'PEGP.gaussianDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq71 : PEGP.Pending.eq71
+'PEGP.eq71' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.expectedQuadratic {I : Type} [Fintype I] (q : MeasureTheory.Measure (PEGP.Space I))
+  [ProbabilityTheory.IsGaussian q] (K : Matrix I I ℝ) :
+  ∫ (u : PEGP.Space I), u ⬝ᵥ K.mulVec u ∂q = (K * PEGP.cov q).trace + PEGP.mean q ⬝ᵥ K.mulVec (PEGP.mean q)
+'PEGP.expectedQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.dualExpansion {I : Type} [Fintype I] [DecidableEq I] (L : PEGP.Space I →L[ℝ] ℝ) (x : PEGP.Space I) :
+  L x = ∑ i, L (Pi.single i 1) * x i
+'PEGP.dualExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.gaussianIndependent {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q] {F G : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F] [CompleteSpace F] [NormedAddCommGroup G]
+  [NormedSpace ℝ G] [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] [CompleteSpace G] (X : E →L[ℝ] F)
+  (Y : E →L[ℝ] G)
+  (orth : ∀ (f : F →L[ℝ] ℝ) (g : G →L[ℝ] ℝ), ProbabilityTheory.covariance (⇑(f.comp X)) (⇑(g.comp Y)) q = 0) :
+  ProbabilityTheory.IndepFun (⇑X) (⇑Y) q
+'PEGP.gaussianIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.gaussianCoordinatesIndependent {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (q : MeasureTheory.Measure E)
+  [ProbabilityTheory.IsGaussian q] (X : E →L[ℝ] PEGP.Space I) (Y : E →L[ℝ] PEGP.Space J)
+  (orth : PEGP.crossGram q X Y = 0) : ProbabilityTheory.IndepFun (⇑X) (⇑Y) q
+'PEGP.gaussianCoordinatesIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.crossTranspose {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {I J : Type}
+  [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q]
+  (X : E →L[ℝ] PEGP.Space I) (Y : E →L[ℝ] PEGP.Space J) : (PEGP.crossGram q X Y).transpose = PEGP.crossGram q Y X
+'PEGP.crossTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.crossMat {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {I J : Type}
+  [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q]
+  (X : E →L[ℝ] PEGP.Space I) {T : Type} [Fintype T] (Y : E →L[ℝ] PEGP.Space T) (A : Matrix J I ℝ) :
+  PEGP.crossGram q ((PEGP.matMap A).comp X) Y = A * PEGP.crossGram q X Y
+'PEGP.crossMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.crossSub {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {I J : Type}
+  [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q]
+  (X Z : E →L[ℝ] PEGP.Space I) (Y : E →L[ℝ] PEGP.Space J) :
+  PEGP.crossGram q (X - Z) Y = PEGP.crossGram q X Y - PEGP.crossGram q Z Y
+'PEGP.crossSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq60 {m : ℕ} (K : PEGP.BlockKernel) (z : Fin m → PEGP.Site) (i j : PEGP.Outputs m) :
+  PEGP.gram K z z i j = K (z i.1) (z j.1) i.2 j.2
+'PEGP.eq60' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq61 {n m : ℕ} (K : PEGP.BlockKernel) (z : Fin m → PEGP.Site) (s : Fin n → PEGP.Site) (i : PEGP.Outputs m)
+  (j : PEGP.Outputs n) : PEGP.gram K z s i j = K (z i.1) (s j.1) i.2 j.2
+'PEGP.eq61' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq62 {n m : ℕ} (K : PEGP.BlockKernel) (z : Fin m → PEGP.Site) (s : Fin n → PEGP.Site)
+  (symm : ∀ (x y : PEGP.Site), K x y = Matrix.transpose (K y x)) : PEGP.gram K s z = (PEGP.gram K z s).transpose
+'PEGP.eq62' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq63 {n : ℕ} (K : PEGP.BlockKernel) (s : Fin n → PEGP.Site) (i j : PEGP.Outputs n) :
+  PEGP.gram K s s i j = K (s i.1) (s j.1) i.2 j.2
+'PEGP.eq63' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.schurMatrixFormula {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (F : Matrix J J ℝ)
+  (B : Matrix J I ℝ) (U : Matrix I I ℝ) : PEGP.schur F B U = F - B * U⁻¹ * B.transpose
+'PEGP.schurMatrixFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq65 {m : ℕ} (q : MeasureTheory.Measure (PEGP.Space (PEGP.Outputs m))) (v : PEGP.Space (PEGP.Outputs m))
+  (S : Matrix (PEGP.Outputs m) (PEGP.Outputs m) ℝ) :
+  PEGP.variationalLaw q v S ↔ S.PosDef ∧ ProbabilityTheory.IsGaussian q ∧ PEGP.mean q = v ∧ PEGP.cov q = S
+'PEGP.eq65' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.affineMeanWithOffset {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (A : Matrix J I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] : PEGP.mean (PEGP.marginal A q ν) = A.mulVec (PEGP.mean q) + PEGP.mean ν
+'PEGP.affineMeanWithOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.affineMean {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (A : Matrix J I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] (hν : PEGP.mean ν = 0) : PEGP.mean (PEGP.marginal A q ν) = A.mulVec (PEGP.mean q)
+'PEGP.affineMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq66 {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (B : Matrix J I ℝ) (U : Matrix I I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] (hν : PEGP.mean ν = 0) :
+  PEGP.mean (PEGP.marginal (B * U⁻¹) q ν) = (B * U⁻¹).mulVec (PEGP.mean q)
+'PEGP.eq66' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.affineCov {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (A : Matrix J I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] : PEGP.cov (PEGP.marginal A q ν) = PEGP.cov ν + A * PEGP.cov q * A.transpose
+'PEGP.affineCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq67 {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (F : Matrix J J ℝ) (B : Matrix J I ℝ)
+  (U : Matrix I I ℝ) (hs : U.transpose = U) (hu : IsUnit U.det) (q : MeasureTheory.Measure (PEGP.Space I))
+  (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q] [ProbabilityTheory.IsGaussian ν]
+  (hν : PEGP.cov ν = PEGP.schur F B U) :
+  PEGP.cov (PEGP.marginal (B * U⁻¹) q ν) = PEGP.schur F B U + B * U⁻¹ * PEGP.cov q * U⁻¹ * B.transpose ∧
+    PEGP.cov (PEGP.marginal (B * U⁻¹) q ν) = F + B * U⁻¹ * (PEGP.cov q - U) * U⁻¹ * B.transpose
+'PEGP.eq67' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq68 (f : ℝ) (i : Fin 2) (v : Fin 2 → NNReal) : PEGP.likelihood f i v = ProbabilityTheory.gaussianReal f (v i)
+'PEGP.eq68' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq69 {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  (qf : MeasureTheory.Measure (PEGP.Space J)) (qu pu : MeasureTheory.Measure (PEGP.Space I))
+  (logLik : PEGP.Space J → ℝ) :
+  PEGP.elbo qf qu pu logLik = ↑(∫ (f : PEGP.Space J), logLik f ∂qf) - ↑(InformationTheory.klDiv qu pu)
+'PEGP.eq69' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq72 {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (A : Matrix J I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure (PEGP.Space J)) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] :
+  ProbabilityTheory.IsGaussian (PEGP.marginal A q ν) ∧
+    ∀ (B : Set (PEGP.Space J)),
+      MeasurableSet B →
+        (PEGP.marginal A q ν) B = ∫⁻ (u : PEGP.Space I), (MeasureTheory.Measure.map (fun e => A.mulVec u + e) ν) B ∂q
+'PEGP.eq72' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq73 {I : Type} [Fintype I] [DecidableEq I] (B : Matrix (Fin 2) I ℝ) (U : Matrix I I ℝ)
+  (q : MeasureTheory.Measure (PEGP.Space I)) (ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q]
+  [ProbabilityTheory.IsGaussian ν] (hν : PEGP.mean ν = 0) :
+  PEGP.mean (PEGP.marginal (B * U⁻¹) q ν) = (B * U⁻¹).mulVec (PEGP.mean q)
+'PEGP.eq73' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq74 {I : Type} [Fintype I] [DecidableEq I] (F : PEGP.Mat) (B : Matrix (Fin 2) I ℝ) (U : Matrix I I ℝ)
+  (hs : U.transpose = U) (hu : IsUnit U.det) (q : MeasureTheory.Measure (PEGP.Space I))
+  (ν : MeasureTheory.Measure PEGP.Vec) [ProbabilityTheory.IsGaussian q] [ProbabilityTheory.IsGaussian ν]
+  (hν : PEGP.cov ν = PEGP.schur F B U) :
+  PEGP.cov (PEGP.marginal (B * U⁻¹) q ν) = F - B * U⁻¹ * (U - PEGP.cov q) * U⁻¹ * B.transpose
+'PEGP.eq74' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq42 (σ lx lt : ℝ) (s z : PEGP.Site) :
+  PEGP.se σ lx lt s z = σ ^ 2 * Real.exp (-(s.1 - z.1) ^ 2 / (2 * lx ^ 2) - (s.2 - z.2) ^ 2 / (2 * lt ^ 2))
+'PEGP.eq42' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq43 (s : PEGP.Site) : s = (s.1, s.2)
+'PEGP.eq43' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq44 (z : PEGP.Site) : z = (z.1, z.2)
+'PEGP.eq44' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq45 (k : PEGP.ScalarKernel) (s z : PEGP.Site) : PEGP.diagonalKernel k s z = !![k s z, 0; 0, k s z]
+'PEGP.eq45' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq46 (l₁ l₂ α β τ : ℝ) (W : PEGP.State) (s : PEGP.Site) (i : Fin 2) :
+  PEGP.operator l₁ l₂ α β τ W s i = ∑ r, PEGP.applyEntry (PEGP.entries l₁ l₂ (α / τ) (β / τ) i r) (fun z => W z r) s
+'PEGP.eq46' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq47 (l₁ l₂ a b : ℝ) : (PEGP.entries l₁ l₂ a b).transpose = !![![-a, 1, l₁], ![-a, 0, 0]; ![b, 0, 0], ![b, 1, l₂]]
+'PEGP.eq47' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq49.{u_1, u_2} {Ω : Type u_1} {I : Type u_2} [MeasurableSpace Ω] [Fintype I] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (Z : I → Ω → ℝ) (c : I → ℝ) (hz : ∀ (i : I), MeasureTheory.MemLp (Z i) 2 μ) :
+  ∑ i, ∑ j, c i * c j * ProbabilityTheory.covariance (Z i) (Z j) μ =
+      ProbabilityTheory.variance (fun ω => ∑ i, c i * Z i ω) μ ∧
+    0 ≤ ProbabilityTheory.variance (fun ω => ∑ i, c i * Z i ω) μ
+'PEGP.eq49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq50a (l₁ l₂ a b : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.structured l₁ l₂ a b k s z 0 0 =
+    PEGP.mixed k s z 1 1 + l₁ ^ 2 * PEGP.mixed k s z 2 2 + l₁ * (PEGP.mixed k s z 1 2 + PEGP.mixed k s z 2 1) -
+        a * (PEGP.mixed k s z 1 0 + PEGP.mixed k s z 0 1 + l₁ * (PEGP.mixed k s z 2 0 + PEGP.mixed k s z 0 2)) +
+      (a ^ 2 + b ^ 2) * k s z
+'PEGP.eq50a' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq50b (l₁ l₂ a b : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.structured l₁ l₂ a b k s z 0 1 =
+    -a * (PEGP.mixed k s z 1 0 + l₁ * PEGP.mixed k s z 2 0) + b * (PEGP.mixed k s z 0 1 + l₂ * PEGP.mixed k s z 0 2) +
+      (a ^ 2 + b ^ 2) * k s z
+'PEGP.eq50b' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq50c (l₁ l₂ a b : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.structured l₁ l₂ a b k s z 1 0 =
+    -a * (PEGP.mixed k s z 0 1 + l₁ * PEGP.mixed k s z 0 2) + b * (PEGP.mixed k s z 1 0 + l₂ * PEGP.mixed k s z 2 0) +
+      (a ^ 2 + b ^ 2) * k s z
+'PEGP.eq50c' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq50d (l₁ l₂ a b : ℝ) (k : PEGP.ScalarKernel) (s z : PEGP.Site) :
+  PEGP.structured l₁ l₂ a b k s z 1 1 =
+    PEGP.mixed k s z 1 1 + l₂ ^ 2 * PEGP.mixed k s z 2 2 + l₂ * (PEGP.mixed k s z 1 2 + PEGP.mixed k s z 2 1) +
+        b * (PEGP.mixed k s z 1 0 + PEGP.mixed k s z 0 1 + l₂ * (PEGP.mixed k s z 2 0 + PEGP.mixed k s z 0 2)) +
+      (a ^ 2 + b ^ 2) * k s z
+'PEGP.eq50d' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq51 (σ lx lt : ℝ) (s z : PEGP.Site) :
+  PEGP.se σ lx lt s z = σ ^ 2 * Real.exp (-(s.1 - z.1) ^ 2 / (2 * lx ^ 2) - (s.2 - z.2) ^ 2 / (2 * lt ^ 2))
+'PEGP.eq51' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq52 (k : PEGP.ScalarKernel) (s z : PEGP.Site) : PEGP.diagonalKernel k s z = !![k s z, 0; 0, k s z]
+'PEGP.eq52' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq54 (phys res : PEGP.BlockKernel) (s z : PEGP.Site) : PEGP.total phys res s z = phys s z + res s z
+'PEGP.eq54' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.total_psd.{u_1} {n : Type u_1} [Fintype n] {A B : Matrix n n ℝ} (hA : A.PosSemidef) (hB : B.PosSemidef) :
+  (A + B).PosSemidef
+'PEGP.total_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq70 {Ω I : Type} [MeasurableSpace Ω] [Fintype I] (q : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure q] (y : I → ℝ) (f : I → Ω → ℝ) (v : I → NNReal) (hv : ∀ (i : I), 0 < v i)
+  (hf : ∀ (i : I), MeasureTheory.MemLp (f i) 2 q) :
+  ∫ (ω : Ω), Real.log (∏ i, ProbabilityTheory.gaussianPDFReal (f i ω) (v i) (y i)) ∂q =
+    -(1 / 2) *
+      ∑ i,
+        (Real.log (2 * Real.pi * ↑(v i)) +
+          ((y i - ∫ (ω : Ω), f i ω ∂q) ^ 2 + ProbabilityTheory.variance (f i) q) / ↑(v i))
+'PEGP.eq70' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.localQuadratic {f : ℝ → ℝ} {x : ℝ} (h : ContDiffAt ℝ 2 f x) :
+  ∃ C ≥ 0, ∀ᶠ (y : ℝ) in nhds x, |f y - f x - deriv f x * (y - x)| ≤ C * (y - x) ^ 2
+'PEGP.localQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq14 {V : ℝ → ℝ} {r₀ : ℝ} (hV : ContDiffAt ℝ 2 V r₀) :
+  ∃ C ≥ 0, ∀ᶠ (r : ℝ) in nhds r₀, ∀ (dv : ℝ), |V r - (V r₀ + dv) - (deriv V r₀ * (r - r₀) - dv)| ≤ C * (r - r₀) ^ 2
+'PEGP.eq14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq19 {V P : ℝ → ℝ} {r₀ τ : ℝ} (hV : ContDiffAt ℝ 2 V r₀) (hp : deriv P r₀ ≠ 0) (ht : 0 < τ) :
+  ∃ C ≥ 0,
+    ∀ᶠ (r : ℝ) in nhds r₀,
+      ∀ (dv : ℝ),
+        |PEGP.source V r (V r₀ + dv) τ -
+              1 / τ * (PEGP.alpha V P r₀ * (dv + deriv P r₀ * (r - r₀)) - PEGP.beta (PEGP.alpha V P r₀) * dv)| ≤
+          C * (r - r₀) ^ 2
+'PEGP.eq19' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq35 {r v : ℝ → ℝ} (hv : DifferentiableAt ℝ v 0) :
+  (fun e => PEGP.speedOne (r e) (v e) - PEGP.speedOne (r 0) (v 0)) =O[nhds 0] fun e => e
+'PEGP.eq35' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.advRemainder (v₀ w₀ : ℝ) (dv w : PEGP.Field) (s : PEGP.Site) :
+  PEGP.adv (v₀ + dv s) (fun z => w₀ + w z) s = PEGP.adv v₀ w s + dv s * PEGP.dx w s
+'PEGP.advRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq32 (v₀ w₀ : ℝ) (dv w : PEGP.Field) (s : PEGP.Site) :
+  PEGP.adv (v₀ + dv s) (fun z => w₀ + w z) s - PEGP.adv v₀ w s = dv s * PEGP.dx w s
+'PEGP.eq32' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq33 (v₀ w₀ ε : ℝ) (dv w : PEGP.Field) (s : PEGP.Site) (hv : |dv s| ≤ ε) (hw : |PEGP.dx w s| ≤ ε) :
+  |PEGP.adv (v₀ + dv s) (fun z => w₀ + w z) s - PEGP.adv v₀ w s| ≤ ε ^ 2
+'PEGP.eq33' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.mapJet.{u_1} {H : Type u_1} [NormedAddCommGroup H] [NormedSpace ℝ H] (T : H →L[ℝ] ℝ) (F : PEGP.Site → H)
+  (s : PEGP.Site) (p : Fin 3) (hf : PEGP.partialsExist F s) : PEGP.partialOp p (fun t => T (F t)) s = T (PEGP.jet F s p)
+'PEGP.mapJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.partialCongr {f g : PEGP.Field} {s : PEGP.Site} {U : Set PEGP.Site} (hU : IsOpen U) (hs : s ∈ U)
+  (h : Set.EqOn f g U) (i : Fin 3) : PEGP.partialOp i f s = PEGP.partialOp i g s
+'PEGP.partialCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.expectationL_apply.{u_2} {Ω : Type u_2} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (X : ↥(PEGP.RV μ)) : (PEGP.expectationL μ) X = ∫ (ω : Ω), ↑↑X ω ∂μ
+'PEGP.expectationL_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.covForm_apply.{u_2} {Ω : Type u_2} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (X Y : ↥(PEGP.RV μ)) :
+  ((PEGP.covForm μ) X) Y = ProbabilityTheory.covariance (↑↑X) (↑↑Y) μ
+'PEGP.covForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.covarianceOfDerivatives.{u_2} {Ω : Type u_2} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (l₁ l₂ a b : ℝ) (F : Fin 2 → PEGP.Site → ↥(PEGP.RV μ)) (k : PEGP.ScalarKernel)
+  (U : Set PEGP.Site) (hU : IsOpen U)
+  (hK :
+    ∀ (i j : Fin 2),
+      ∀ s ∈ U, ∀ z ∈ U, ProbabilityTheory.covariance (↑↑(F i s)) (↑↑(F j z)) μ = if i = j then k s z else 0)
+  (s z : PEGP.Site) (su : s ∈ U) (zu : z ∈ U) (hs : ∀ (r : Fin 2), PEGP.partialsExist (F r) s)
+  (hz : ∀ (r : Fin 2), PEGP.partialsExist (F r) z) (i j : Fin 2) :
+  ProbabilityTheory.covariance (↑↑(PEGP.transformed l₁ l₂ a b F s i)) (↑↑(PEGP.transformed l₁ l₂ a b F z j)) μ =
+    PEGP.structured l₁ l₂ a b k s z i j
+'PEGP.covarianceOfDerivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.gramCurveDifferentiable.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  (F : ℝ → H) (r : ℝ) (K : ℝ × ℝ → ℝ) (hK : ContDiff ℝ 2 K) (U : Set ℝ) (hu : U ∈ nhds r)
+  (gram : ∀ a ∈ U, ∀ b ∈ U, inner ℝ (F a) (F b) = K (a, b)) : DifferentiableAt ℝ F r
+'PEGP.gramCurveDifferentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PEGP.Pending.eq29 : Prop :=
+∀ (P : ℝ → ℝ) (r v : ℝ),
+  ContDiffAt ℝ 2 P r →
+    0 < deriv P r →
+      (fun d =>
+          PEGP.speedTwo P (r + d.1) (v + d.2) -
+            (v - r * deriv P r + d.2 - (deriv P r + r * deriv (deriv P) r) * d.1)) =O[nhds 0]
+        fun d => ‖d‖ ^ 2
+def PEGP.Pending.eq64 : Prop :=
+∀ (m n : ℕ) (q : MeasureTheory.Measure (PEGP.Space (PEGP.Outputs m) × PEGP.Space (PEGP.Outputs n))),
+  ProbabilityTheory.IsGaussian q →
+    (∀ (i : PEGP.Outputs m), ∫ (x : PEGP.Space (PEGP.Outputs m) × PEGP.Space (PEGP.Outputs n)), x.1 i ∂q = 0) →
+      (∀ (j : PEGP.Outputs n), ∫ (x : PEGP.Space (PEGP.Outputs m) × PEGP.Space (PEGP.Outputs n)), x.2 j ∂q = 0) →
+        have U := Matrix.of fun i j => ProbabilityTheory.covariance (fun x => x.1 i) (fun x => x.1 j) q;
+        have F := Matrix.of fun i j => ProbabilityTheory.covariance (fun x => x.2 i) (fun x => x.2 j) q;
+        have B := Matrix.of fun i j => ProbabilityTheory.covariance (fun x => x.2 i) (fun x => x.1 j) q;
+        IsUnit U.det →
+          ∃ ν,
+            PEGP.normalLaw ν 0 (F - B * U⁻¹ * B.transpose) ∧
+              MeasureTheory.Measure.map (fun x => (x.1, (B * U⁻¹).mulVec x.1 + x.2))
+                  ((MeasureTheory.Measure.map Prod.fst q).prod ν) =
+                q
+def PEGP.Pending.eq71 : Prop :=
+∀ (m : ℕ) (q p : MeasureTheory.Measure (PEGP.Space (PEGP.Outputs m))) (v : PEGP.Space (PEGP.Outputs m))
+  (S K : Matrix (PEGP.Outputs m) (PEGP.Outputs m) ℝ),
+  PEGP.variationalLaw q v S →
+    PEGP.normalLaw p 0 K →
+      K.PosDef →
+        ↑(InformationTheory.klDiv q p) =
+          ↑(1 / 2 * (Real.log (K.det / S.det) - 2 * ↑m + (K⁻¹ * S).trace + v ⬝ᵥ K⁻¹.mulVec v))
+def PEGP.Pending.posteriorIdentification : Prop :=
+∀ (n : ℕ) (p r : MeasureTheory.Measure (ℝ × PEGP.Space (Fin n))) (noise : MeasureTheory.Measure (PEGP.Space (Fin n)))
+  (d : Fin n → ℝ),
+  ProbabilityTheory.IsGaussian p →
+    ProbabilityTheory.IsGaussian r →
+      (∀ (i : Fin n), 0 < d i) →
+        PEGP.normalLaw noise 0 (Matrix.diagonal d) →
+          ∫ (x : ℝ × PEGP.Space (Fin n)), x.1 ∂p = 0 →
+            ∫ (x : ℝ × PEGP.Space (Fin n)), x.1 ∂r = 0 →
+              (∀ (i : Fin n), ∫ (x : ℝ × PEGP.Space (Fin n)), x.2 i ∂p = 0) →
+                (∀ (i : Fin n), ∫ (x : ℝ × PEGP.Space (Fin n)), x.2 i ∂r = 0) →
+                  have gram := fun q =>
+                    Matrix.of fun i j => ProbabilityTheory.covariance (fun x => x.2 i) (fun x => x.2 j) q;
+                  have row := fun q i => ProbabilityTheory.covariance (fun x => x.1) (fun x => x.2 i) q;
+                  have ν := (p.prod r).prod noise;
+                  have obs := fun x => x.1.1.2 + x.1.2.2 + x.2;
+                  have coeff := fun y => (gram p + gram r + Matrix.diagonal d)⁻¹.mulVec y;
+                  ∀ (B : Set (PEGP.Space (Fin n))),
+                    MeasurableSet B →
+                      ∫ (x : ((ℝ × PEGP.Space (Fin n)) × ℝ × PEGP.Space (Fin n)) × PEGP.Space (Fin n)) in obs ⁻¹' B,
+                            x.1.1.1 ∂ν =
+                          ∫ (x : ((ℝ × PEGP.Space (Fin n)) × ℝ × PEGP.Space (Fin n)) × PEGP.Space (Fin n)) in obs ⁻¹' B,
+                            row p ⬝ᵥ coeff (obs x) ∂ν ∧
+                        ∫ (x : ((ℝ × PEGP.Space (Fin n)) × ℝ × PEGP.Space (Fin n)) × PEGP.Space (Fin n)) in obs ⁻¹' B,
+                            x.1.2.1 ∂ν =
+                          ∫ (x : ((ℝ × PEGP.Space (Fin n)) × ℝ × PEGP.Space (Fin n)) × PEGP.Space (Fin n)) in obs ⁻¹' B,
+                            row r ⬝ᵥ coeff (obs x) ∂ν
+PEGP.eq01 (P V : ℝ → ℝ) (ρ v : PEGP.Field) (τ : ℝ) (s : PEGP.Site) :
+  PEGP.ARZ P V ρ v τ s ↔
+    PEGP.dt ρ s + PEGP.dx (ρ * v) s = 0 ∧ PEGP.dt (v + P ∘ ρ) s + v s * PEGP.dx (v + P ∘ ρ) s = (V (ρ s) - v s) / τ
+'PEGP.eq01' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq02 (P : ℝ → ℝ) (ρ v : PEGP.Field) (s : PEGP.Site) : PEGP.wOne P ρ v s = v s + P (ρ s)
+'PEGP.eq02' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq03 (v : PEGP.Field) (s : PEGP.Site) : PEGP.wTwo v s = v s
+'PEGP.eq03' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq04 (ρ v : ℝ) : PEGP.speedOne ρ v = v
+'PEGP.eq04' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq05 (P : ℝ → ℝ) (ρ v : ℝ) : PEGP.speedTwo P ρ v = v - ρ * deriv P ρ
+'PEGP.eq05' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq06 {P V : ℝ → ℝ} {ρ v : PEGP.Field} {τ : ℝ} {s : PEGP.Site} (h : PEGP.ARZ P V ρ v τ s) :
+  PEGP.dt (PEGP.wOne P ρ v) s + v s * PEGP.dx (PEGP.wOne P ρ v) s = PEGP.source V (ρ s) (v s) τ
+'PEGP.eq06' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq07 {P V : ℝ → ℝ} {ρ v : PEGP.Field} {τ : ℝ} {s : PEGP.Site} (h : PEGP.ARZ P V ρ v τ s)
+  (hrx : DifferentiableAt ℝ (fun x => ρ (x, s.2)) s.1) (hrt : DifferentiableAt ℝ (fun t => ρ (s.1, t)) s.2)
+  (hvx : DifferentiableAt ℝ (fun x => v (x, s.2)) s.1) (hvt : DifferentiableAt ℝ (fun t => v (s.1, t)) s.2)
+  (hp : DifferentiableAt ℝ P (ρ s)) :
+  PEGP.dt (PEGP.wTwo v) s + PEGP.speedTwo P (ρ s) (v s) * PEGP.dx (PEGP.wTwo v) s = PEGP.source V (ρ s) (v s) τ
+'PEGP.eq07' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq08 (w : PEGP.Field) (w₀ : ℝ) (s : PEGP.Site) : PEGP.perturb w w₀ s = w s - w₀
+'PEGP.eq08' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq09 (ρ : PEGP.Field) (ρ₀ : ℝ) (s : PEGP.Site) : PEGP.perturb ρ ρ₀ s = ρ s - ρ₀
+'PEGP.eq09' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq10 (v : PEGP.Field) (v₀ : ℝ) (s : PEGP.Site) : PEGP.perturb v v₀ s = v s - v₀
+'PEGP.eq10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq11 {P r u : ℝ → ℝ} {dr dv : ℝ} (hp : DifferentiableAt ℝ P (r 0)) (hr : HasDerivAt r dr 0)
+  (hv : HasDerivAt u dv 0) : HasDerivAt (fun e => u e + P (r e)) (dv + deriv P (r 0) * dr) 0
+'PEGP.eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq12 {u : ℝ → ℝ} {dv : ℝ} (h : HasDerivAt u dv 0) : deriv u 0 = dv
+'PEGP.eq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq13 (p dr dv : ℝ) (hp : p ≠ 0) : dr = (dv + p * dr - dv) / p
+'PEGP.eq13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq15 (p dr dv : ℝ) (hp : p ≠ 0) : dr = (dv + p * dr - dv) / p
+'PEGP.eq15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq16 (V P : ℝ → ℝ) (r : ℝ) : PEGP.alpha V P r = deriv V r / deriv P r
+'PEGP.eq16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq17 (α : ℝ) : PEGP.beta α = 1 + α
+'PEGP.eq17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq18 {P V r u : ℝ → ℝ} {dr dv : ℝ} (hr : HasDerivAt r dr 0) (hv : HasDerivAt u dv 0)
+  (hV : DifferentiableAt ℝ V (r 0)) (hp : deriv P (r 0) ≠ 0) (τ : ℝ) :
+  HasDerivAt (fun e => PEGP.source V (r e) (u e) τ)
+    (1 / τ * (PEGP.alpha V P (r 0) * (dv + deriv P (r 0) * dr) - PEGP.beta (PEGP.alpha V P (r 0)) * dv)) 0
+'PEGP.eq18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq20 (p q : PEGP.Field) (s : PEGP.Site) : PEGP.pair p q s = ![p s, q s]
+'PEGP.eq20' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq21 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : u s = c + PEGP.perturb u c s
+'PEGP.eq21' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq22 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : PEGP.dt u s = PEGP.dt (PEGP.perturb u c) s
+'PEGP.eq22' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq23 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : PEGP.dx u s = PEGP.dx (PEGP.perturb u c) s
+'PEGP.eq23' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq24 (l : ℝ) (u : PEGP.Field) (s : PEGP.Site) : PEGP.adv l u s = PEGP.dt u s + l * PEGP.dx u s
+'PEGP.eq24' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq25 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : u s = c + PEGP.perturb u c s
+'PEGP.eq25' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq26 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : PEGP.dt u s = PEGP.dt (PEGP.perturb u c) s
+'PEGP.eq26' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq27 (u : PEGP.Field) (c : ℝ) (s : PEGP.Site) : PEGP.dx u s = PEGP.dx (PEGP.perturb u c) s
+'PEGP.eq27' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq28 (r u u₀ : ℝ) : PEGP.speedOne r u = u₀ + (u - u₀)
+'PEGP.eq28' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq30 (r₀ v₀ : ℝ) : PEGP.speedOne r₀ v₀ = v₀
+'PEGP.eq30' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq31 (r₀ v₀ : ℝ) (P : ℝ → ℝ) : PEGP.speedTwo P r₀ v₀ = v₀ - r₀ * deriv P r₀
+'PEGP.eq31' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.slower (r₀ v₀ : ℝ) (P : ℝ → ℝ) (hr : 0 < r₀) (hp : 0 < deriv P r₀) : PEGP.speedTwo P r₀ v₀ < PEGP.speedOne r₀ v₀
+'PEGP.slower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq34 (P : ℝ → ℝ) (ρ v : PEGP.Field) (c : ℝ) (s : PEGP.Site) :
+  PEGP.wOne P ρ v s = c + PEGP.perturb (PEGP.wOne P ρ v) c s
+'PEGP.eq34' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq37 (p q : PEGP.Field) (s : PEGP.Site) : PEGP.pair p q s = ![p s, q s]
+'PEGP.eq37' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq38 (l₁ l₂ : ℝ) : PEGP.speeds l₁ l₂ = !![l₁, 0; 0, l₂]
+'PEGP.eq38' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq39 (α β : ℝ) : PEGP.coupling α β = !![α, -β; α, -β]
+'PEGP.eq39' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq40 (l₁ l₂ α β τ : ℝ) (W : PEGP.State) (s : PEGP.Site) :
+  PEGP.operator l₁ l₂ α β τ W s = 0 ↔
+    PEGP.adv l₁ (fun z => W z 0) s = 1 / τ * (α * W s 0 - β * W s 1) ∧
+      PEGP.adv l₂ (fun z => W z 1) s = 1 / τ * (α * W s 0 - β * W s 1)
+'PEGP.eq40' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq41 (l₁ l₂ α β τ : ℝ) (W : PEGP.State) (s : PEGP.Site) :
+  PEGP.operator l₁ l₂ α β τ W s =
+    ((fun i => PEGP.dt (fun z => W z i) s) + Matrix.mulVec (PEGP.speeds l₁ l₂) fun i => PEGP.dx (fun z => W z i) s) -
+      (1 / τ) • Matrix.mulVec (PEGP.coupling α β) (W s)
+'PEGP.eq41' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.posteriorIdentification : PEGP.Pending.posteriorIdentification
+'PEGP.posteriorIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq56.{u_1, u_2, u_3} {I : Type u_1} [Fintype I] [DecidableEq I] {H : Type u_2} {G : Type u_3}
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup G] [InnerProductSpace ℝ G] (k : I → H) (l : I → G)
+  (y d : I → ℝ) (hd : ∀ (i : I), 0 < d i) :
+  have M := Matrix.gram ℝ k + Matrix.gram ℝ l + Matrix.diagonal d;
+  have c := M⁻¹.mulVec y;
+  have f := ∑ i, c i • k i;
+  have g := ∑ i, c i • l i;
+  ∀ (f' : H) (g' : G),
+    PEGP.objective k l y d f g ≤ PEGP.objective k l y d f' g' ∧
+      (PEGP.objective k l y d f g = PEGP.objective k l y d f' g' ↔ f' = f ∧ g' = g)
+'PEGP.eq56' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.sumFeatureGram.{u_2, u_3} {H : Type u_2} {G : Type u_3} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℝ G] (φ : Fin 2 → PEGP.Site → H) (ψ : Fin 2 → PEGP.Site → G) (i j : Fin 2)
+  (s t : PEGP.Site) :
+  inner ℝ (PEGP.sumFeature φ ψ i s) (PEGP.sumFeature φ ψ j t) = inner ℝ (φ i s) (φ j t) + inner ℝ (ψ i s) (ψ j t)
+'PEGP.sumFeatureGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq55.{u_2, u_3} {H : Type u_2} {G : Type u_3} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℝ G] (X : Set PEGP.Site) (φ : Fin 2 → PEGP.Site → H) (ψ : Fin 2 → PEGP.Site → G) (l₁ l₂ α β τ : ℝ)
+  (hd : ∀ s ∈ X, ∀ (r : Fin 2), PEGP.partialsExist (φ r) s) :
+  have Φ := fun i s => PEGP.transformed l₁ l₂ (α / τ) (β / τ) φ s i;
+  PEGP.featureFields X (PEGP.sumFeature Φ ψ) =
+      {f | ∃ u ∈ PEGP.featureFields X Φ, ∃ v ∈ PEGP.featureFields X ψ, f = u + v} ∧
+    PEGP.featureFields X Φ = Set.range fun h s => PEGP.operator l₁ l₂ α β τ (PEGP.featureField φ h) ↑s
+'PEGP.eq55' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq58 {P V : ℝ → ℝ} {r τ : ℝ} (hP : ContDiffAt ℝ 2 P r) (hV : ContDiffAt ℝ 2 V r) (hp : 0 < deriv P r) (ht : 0 < τ)
+  (X : Set PEGP.Site) :
+  ∃ C ≥ 0,
+    ∃ δ > 0,
+      ∀ (ε : ℝ),
+        0 ≤ ε →
+          ε < δ →
+            ∀ (W : PEGP.State),
+              (∀ s ∈ X, ∀ (i : Fin 2), |W s i| ≤ ε) →
+                (∀ s ∈ X, ∀ (i : Fin 2), |PEGP.dx (fun z => W z i) s| ≤ ε) →
+                  ∃ R,
+                    (PEGP.nonlinear P (↑(PEGP.pressureChart hP hp).symm) V τ fun s => PEGP.equilibrium P V r + W s) =
+                        PEGP.linearAt P V r τ W + R ∧
+                      ∀ s ∈ X, ∀ (i : Fin 2), |R s i| ≤ C * ε ^ 2
+'PEGP.eq58' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq59 {P V : ℝ → ℝ} {r τ : ℝ} {Pinv : ℝ → ℝ} {W R : PEGP.State} (X : Set PEGP.Site)
+  (decomp :
+    ∀ s ∈ X, PEGP.nonlinear P Pinv V τ (fun z => PEGP.equilibrium P V r + W z) s = PEGP.linearAt P V r τ W s + R s)
+  (sol : ∀ s ∈ X, PEGP.nonlinear P Pinv V τ (fun z => PEGP.equilibrium P V r + W z) s = 0) :
+  (∀ s ∈ X, PEGP.linearAt P V r τ W s = -R s) ∧
+    ((∃ s ∈ X, R s ≠ 0) → ∀ (μ : PEGP.State), (∀ s ∈ X, PEGP.linearAt P V r τ μ s = 0) → W ≠ μ)
+'PEGP.eq59' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq29 (P : ℝ → ℝ) (r v : ℝ) (hP : ContDiffAt ℝ 2 P r) (_hp : 0 < deriv P r) :
+  (fun d =>
+      PEGP.speedTwo P (r + d.1) (v + d.2) -
+        (v - r * deriv P r + d.2 - (deriv P r + r * deriv (deriv P) r) * d.1)) =o[nhds 0]
+    fun d => |d.1|
+'PEGP.eq29' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.regressionOrthogonal {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (q : MeasureTheory.Measure E)
+  [ProbabilityTheory.IsGaussian q] (X : E →L[ℝ] PEGP.Space I) (Y : E →L[ℝ] PEGP.Space J)
+  (hu : IsUnit (PEGP.crossGram q X X).det) :
+  have A := PEGP.crossGram q Y X * (PEGP.crossGram q X X)⁻¹;
+  PEGP.crossGram q (Y - (PEGP.matMap A).comp X) X = 0
+'PEGP.regressionOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.mappedCov {J : Type} [Fintype J] [DecidableEq J] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (q : MeasureTheory.Measure E) [ProbabilityTheory.IsGaussian q]
+  (Y : E →L[ℝ] PEGP.Space J) : PEGP.cov (MeasureTheory.Measure.map (⇑Y) q) = PEGP.crossGram q Y Y
+'PEGP.mappedCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq64 : PEGP.Pending.eq64
+'PEGP.eq64' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq78.{u_1} {V : Type u_1} (vehicles : Finset V) (time dist : V → ℝ) (Δx Δt : ℝ) :
+  have T := ∑ k ∈ vehicles, time k;
+  have D := ∑ k ∈ vehicles, dist k;
+  PEGP.edieDensity T Δx Δt = T / (Δx * Δt) ∧ PEGP.edieFlow D Δx Δt = D / (Δx * Δt) ∧ PEGP.edieSpeed T D = D / T
+'PEGP.eq78' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.edieFundamental (T D Δx Δt : ℝ) (hT : T ≠ 0) :
+  PEGP.edieFlow D Δx Δt = PEGP.edieDensity T Δx Δt * PEGP.edieSpeed T D
+'PEGP.edieFundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq83.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  (A : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ κ) (y : EuclideanSpace ℝ ι) (N : ℝ) :
+  let K := LinearMap.ker A;
+  have z := K.starProjection y;
+  A z = 0 ∧ ‖y - z‖ = ⨅ w, ‖y - ↑w‖ ∧ ∀ (w : EuclideanSpace ℝ ι), A w = 0 → ‖y - z‖ / √(2 * N) ≤ ‖y - w‖ / √(2 * N)
+'PEGP.eq83' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.floorLowerBound.{u_1, u_2, u_3, u_4} {ι : Type u_1} {κ : Type u_2} {τ : Type u_3} {ι' : Type u_4} [Fintype ι]
+  [Fintype κ] (A : τ → EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ κ) (R : EuclideanSpace ℝ ι →ₗ[ℝ] ι' → ℝ)
+  (err : (ι' → ℝ) → ℝ) (herr : ∀ (v : ι' → ℝ), 0 ≤ err v) (y : EuclideanSpace ℝ ι) (k : τ) (w : EuclideanSpace ℝ ι)
+  (hw : (A k) w = 0) : ⨅ j, ⨅ u, err (R (y - ↑u)) ≤ err (R (y - w))
+'PEGP.floorLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq84 {n : ℕ} (Kp Kr : Matrix (Fin n) (Fin n) ℝ) :
+  PEGP.ckaKernel Kp Kr =
+    PEGP.frobInner (PEGP.centering n * Kp * PEGP.centering n) (PEGP.centering n * Kr * PEGP.centering n) /
+      (PEGP.frob (PEGP.centering n * Kp * PEGP.centering n) * PEGP.frob (PEGP.centering n * Kr * PEGP.centering n))
+'PEGP.eq84' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaKernelLinear {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (Y : Matrix (Fin n) (Fin q) ℝ) :
+  PEGP.ckaKernel (X * X.transpose) (Y * Y.transpose) = PEGP.cka X Y
+'PEGP.ckaKernelLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaUnit {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (Y : Matrix (Fin n) (Fin q) ℝ) :
+  0 ≤ PEGP.ckaKernel (X * X.transpose) (Y * Y.transpose) ∧ PEGP.ckaKernel (X * X.transpose) (Y * Y.transpose) ≤ 1
+'PEGP.ckaUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaUnitPSD {n : ℕ} (Kp Kr : Matrix (Fin n) (Fin n) ℝ) (hp : Kp.PosSemidef) (hr : Kr.PosSemidef) :
+  0 ≤ PEGP.ckaKernel Kp Kr ∧ PEGP.ckaKernel Kp Kr ≤ 1
+'PEGP.ckaUnitPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaScale {n : ℕ} (Kp Kr : Matrix (Fin n) (Fin n) ℝ) (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+  PEGP.ckaKernel (a • Kp) (b • Kr) = PEGP.ckaKernel Kp Kr
+'PEGP.ckaScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.ckaRotation {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (Y : Matrix (Fin n) (Fin q) ℝ)
+  (Q : Matrix (Fin p) (Fin p) ℝ) (R : Matrix (Fin q) (Fin q) ℝ) (hQ : Q * Q.transpose = 1) (hR : R * R.transpose = 1) :
+  PEGP.cka (X * Q) (Y * R) = PEGP.cka X Y
+'PEGP.ckaRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq85 (n r : ℕ) (Up Ur : Matrix (Fin n) (Fin r) ℝ) :
+  (∃ U V σ,
+      U.transpose * U = 1 ∧
+        V.transpose * V = 1 ∧
+          (∀ (i : Fin (min r r)), 0 ≤ σ i) ∧ Antitone σ ∧ Up.transpose * Ur = U * Matrix.diagonal σ * V.transpose) ∧
+    ∀ (σ : ℝ), PEGP.principalDegrees σ = 180 / Real.pi * Real.arccos σ
+'PEGP.eq85' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.anglesRange {n r k : ℕ} (Up Ur : Matrix (Fin n) (Fin r) ℝ) (hp : Up.transpose * Up = 1)
+  (hr : Ur.transpose * Ur = 1) (U V : Matrix (Fin r) (Fin k) ℝ) (σ : Fin k → ℝ) (hU : U.transpose * U = 1)
+  (hV : V.transpose * V = 1) (hσ : ∀ (i : Fin k), 0 ≤ σ i) (h : Up.transpose * Ur = U * Matrix.diagonal σ * V.transpose)
+  (i : Fin k) : σ i ≤ 1 ∧ 0 ≤ PEGP.principalDegrees (σ i) ∧ PEGP.principalDegrees (σ i) ≤ 90
+'PEGP.anglesRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.gmass_pos (l : ℝ) (hl : l ≠ 0) : 0 < PEGP.gmass l
+'PEGP.gmass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.spec_pos {σ lx lt : ℝ} (hσ : σ ≠ 0) (hlx : lx ≠ 0) (hlt : lt ≠ 0) (ξ : ℝ × ℝ) : 0 < PEGP.spec σ lx lt ξ
+'PEGP.spec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.spec_integrable {σ lx lt : ℝ} (hlx : lx ≠ 0) (hlt : lt ≠ 0) :
+  MeasureTheory.Integrable (PEGP.spec σ lx lt) MeasureTheory.volume
+'PEGP.spec_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.spec_continuous {σ lx lt : ℝ} : Continuous (PEGP.spec σ lx lt)
+'PEGP.spec_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.wave2_continuous : Continuous fun p => PEGP.wave2 p.1 p.2
+'PEGP.wave2_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.norm_wave2 (ξ : ℝ × ℝ) (s : PEGP.Site) : ‖PEGP.wave2 ξ s‖ = 1
+'PEGP.norm_wave2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.seSpectral {σ lx lt : ℝ} (hlx : lx ≠ 0) (hlt : lt ≠ 0) (r : PEGP.Site) :
+  ↑(PEGP.se σ lx lt r 0) = ∫ (ξ : ℝ × ℝ), ↑(PEGP.spec σ lx lt ξ) * PEGP.wave2 ξ r
+'PEGP.seSpectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.spec_nonneg {σ lx lt : ℝ} (ξ : ℝ × ℝ) : 0 ≤ PEGP.spec σ lx lt ξ
+'PEGP.spec_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.wave2_contL (s : PEGP.Site) : Continuous fun ξ => PEGP.wave2 ξ s
+'PEGP.wave2_contL' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.wave2_contR (ξ : ℝ × ℝ) : Continuous fun s => PEGP.wave2 ξ s
+'PEGP.wave2_contR' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.charF_continuous (α : MeasureTheory.Measure PEGP.Site) [MeasureTheory.IsFiniteMeasure α] :
+  Continuous (PEGP.charF α)
+'PEGP.charF_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.norm_charF_le (α : MeasureTheory.Measure PEGP.Site) [MeasureTheory.IsFiniteMeasure α] (ξ : ℝ × ℝ) :
+  ‖PEGP.charF α ξ‖ ≤ α.real Set.univ
+'PEGP.norm_charF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.doubleSpectral {σ lx lt : ℝ} (α β : MeasureTheory.Measure PEGP.Site) [MeasureTheory.IsFiniteMeasure α]
+  [MeasureTheory.IsFiniteMeasure β] (hlx : lx ≠ 0) (hlt : lt ≠ 0) :
+  ∫ (z : PEGP.Site), ∫ (s : PEGP.Site), ↑(PEGP.se σ lx lt s z) ∂α ∂β =
+    ∫ (ξ : ℝ × ℝ), ↑(PEGP.spec σ lx lt ξ) * (PEGP.charF α ξ * (starRingEnd ℂ) (PEGP.charF β ξ))
+'PEGP.doubleSpectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eqD8 {σ lx lt : ℝ} (ν₁ ν₂ : MeasureTheory.Measure PEGP.Site) [MeasureTheory.IsFiniteMeasure ν₁]
+  [MeasureTheory.IsFiniteMeasure ν₂] (hlx : lx ≠ 0) (hlt : lt ≠ 0) :
+  PEGP.kPair σ lx lt ν₁ ν₁ - PEGP.kPair σ lx lt ν₂ ν₁ - PEGP.kPair σ lx lt ν₁ ν₂ + PEGP.kPair σ lx lt ν₂ ν₂ =
+    ∫ (ξ : ℝ × ℝ), PEGP.spec σ lx lt ξ * ‖PEGP.charF ν₁ ξ - PEGP.charF ν₂ ξ‖ ^ 2
+'PEGP.eqD8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.annihilatorZero {σ lx lt : ℝ} (ν₁ ν₂ : MeasureTheory.Measure PEGP.Site) [MeasureTheory.IsFiniteMeasure ν₁]
+  [MeasureTheory.IsFiniteMeasure ν₂] (X : Set PEGP.Site) (h1 : ν₁ Xᶜ = 0) (h2 : ν₂ Xᶜ = 0)
+  (hann : ∀ z ∈ X, ∫ (s : PEGP.Site), PEGP.se σ lx lt s z ∂ν₁ = ∫ (s : PEGP.Site), PEGP.se σ lx lt s z ∂ν₂) (hσ : σ ≠ 0)
+  (hlx : lx ≠ 0) (hlt : lt ≠ 0) : (∀ (ξ : ℝ × ℝ), PEGP.charF ν₁ ξ = PEGP.charF ν₂ ξ) ∧ ν₁ = ν₂
+'PEGP.annihilatorZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PEGP.eq53.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] [Nonempty I] {A B : Matrix I I ℝ} (hA : A.IsHermitian)
+  (hB : B.IsHermitian) : PEGP.minEigen hA + PEGP.minEigen hB ≤ PEGP.minEigen ⋯
+'PEGP.eq53' depends on axioms: [propext, Classical.choice, Quot.sound]

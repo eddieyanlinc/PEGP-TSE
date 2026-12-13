@@ -1,0 +1,5 @@
+{
+ "cases": ["loop4"],
+ "pegp_lwr": {"inducing": 1024},
+ "pegp_arz": {"phys_init": 0.7, "len_init": [30, 20], "res_len_init": [5, 5], "c_slow": -10}
+}

@@ -1,0 +1,5 @@
+{
+ "cases": ["10", "10s1", "10s2", "10s3", "10s4"],
+ "pegp_lwr": {"phys_init": 0.3, "res_len_init": [10, 10], "refine_every": 20, "noise_init": -5.0},
+ "pegp_arz": {"len_init": [30, 20], "res_len_init": [5, 5]}
+}

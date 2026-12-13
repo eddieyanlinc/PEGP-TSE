@@ -1,0 +1,3165 @@
+[
+  {
+    "number": "1",
+    "labels": [
+      "eq:arz"
+    ],
+    "tex": "\\label{eq:arz}\n{\\begin{aligned}\n\\partial_t\\rho + \\partial_x(\\rho\\,v) &= 0, \\\\[4pt]\n\\partial_t\\!\\bigl(v + P(\\rho)\\bigr) + v\\,\\partial_x\\!\\bigl(v + P(\\rho)\\bigr)\n&= \\frac{V(\\rho) - v}{\\tau},\n\\end{aligned}}",
+    "lean_declaration": "PEGP.eq01",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 23,
+    "kernel_log_line": 1099,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "2",
+    "labels": [],
+    "tex": "w_{1} &= v + P(\\rho), \\\\",
+    "lean_declaration": "PEGP.eq02",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 26,
+    "kernel_log_line": 1103,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "3",
+    "labels": [],
+    "tex": "w_{2} &= v.",
+    "lean_declaration": "PEGP.eq03",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 27,
+    "kernel_log_line": 1105,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "4",
+    "labels": [
+      "eq:characspeed1"
+    ],
+    "tex": "\\lambda_1(\\rho,v)&=v,\\label{eq:characspeed1}\\\\",
+    "lean_declaration": "PEGP.eq04",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 28,
+    "kernel_log_line": 1107,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "5",
+    "labels": [
+      "eq:characspeed2"
+    ],
+    "tex": "\\lambda_2(\\rho,v)&=v-\\rho P'(\\rho).\\label{eq:characspeed2}",
+    "lean_declaration": "PEGP.eq05",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 29,
+    "kernel_log_line": 1109,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "6",
+    "labels": [],
+    "tex": "\\partial_t w_1+v\\partial_xw_1&=\\frac{V(\\rho)-v}{\\tau},\\\\",
+    "lean_declaration": "PEGP.eq06",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 32,
+    "kernel_log_line": 1111,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "7",
+    "labels": [],
+    "tex": "\\partial_t w_2+\\bigl(v-\\rho P'(\\rho)\\bigr)\\partial_xw_2&=\\frac{V(\\rho)-v}{\\tau}.",
+    "lean_declaration": "PEGP.eq07",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 35,
+    "kernel_log_line": 1114,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "8",
+    "labels": [],
+    "tex": "\\delta w_i = w_i - w_{i,0}\\,",
+    "lean_declaration": "PEGP.eq08",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 55,
+    "kernel_log_line": 1120,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "9",
+    "labels": [],
+    "tex": "\\delta \\rho = \\rho - \\rho_0\\,",
+    "lean_declaration": "PEGP.eq09",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 56,
+    "kernel_log_line": 1122,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "10",
+    "labels": [],
+    "tex": "\\delta v = v - v_0\\,",
+    "lean_declaration": "PEGP.eq10",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 57,
+    "kernel_log_line": 1124,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "11",
+    "labels": [],
+    "tex": "\\delta w_1 &= \\delta v + P'(\\rho_0)\\,\\delta\\rho\\,,\\\\",
+    "lean_declaration": "PEGP.eq11",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 60,
+    "kernel_log_line": 1126,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "12",
+    "labels": [],
+    "tex": "\\delta w_2 &= \\delta v\\,.",
+    "lean_declaration": "PEGP.eq12",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 64,
+    "kernel_log_line": 1129,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "13",
+    "labels": [],
+    "tex": "\\delta\\rho = \\frac{\\delta w_1-\\delta w_2}{P'(\\rho_0)}\\,.",
+    "lean_declaration": "PEGP.eq13",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 66,
+    "kernel_log_line": 1131,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "14",
+    "labels": [],
+    "tex": "V(\\rho) - v\n  = \\bigl[V(\\rho_{0}) + V'(\\rho_{0})\\,\\delta\\rho + \\mathcal{O}(\\delta^{2})\\bigr]\n    - \\bigl[v_{0} + \\delta v\\bigr]\n  = V'(\\rho_{0})\\,\\delta\\rho \\;-\\;\\delta v \\;+\\;\\mathcal{O}(\\delta^{2}).",
+    "lean_declaration": "PEGP.eq14",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Linearization.lean",
+    "declaration_line": 33,
+    "kernel_log_line": 991,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "15",
+    "labels": [],
+    "tex": "\\delta\\rho = \\frac{\\delta w_{1} - \\delta w_{2}}{P'(\\rho_{0})},",
+    "lean_declaration": "PEGP.eq15",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 69,
+    "kernel_log_line": 1133,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "16",
+    "labels": [],
+    "tex": "\\alpha := \\frac{V'(\\rho_{0})}{P'(\\rho_{0})}",
+    "lean_declaration": "PEGP.eq16",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 73,
+    "kernel_log_line": 1135,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "17",
+    "labels": [],
+    "tex": "\\beta := 1 + \\alpha",
+    "lean_declaration": "PEGP.eq17",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 74,
+    "kernel_log_line": 1137,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "18",
+    "labels": [],
+    "tex": "\\frac{V(\\rho) - v}{\\tau}\n  \\;\\approx\\; \n  \\frac{1}{\\tau}\\bigl[V'(\\rho_{0})\\,\\delta\\rho - \\delta v\\bigr]\n  = \\frac{1}{\\tau}\\bigl[\\alpha\\,(\\delta w_{1} - \\delta w_{2}) - \\delta w_{2}\\bigr]\n  = \\frac{1}{\\tau}\\bigl(\\alpha\\,\\delta w_{1} - \\beta\\,\\delta w_{2}\\bigr).",
+    "lean_declaration": "PEGP.eq18",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 76,
+    "kernel_log_line": 1139,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "19",
+    "labels": [
+      "eq:rhs-lin"
+    ],
+    "tex": "\\label{eq:rhs-lin}\n{\\frac{V(\\rho) - v}{\\tau}\n  \\;\\approx\\;\n  \\frac{1}{\\tau}\\bigl(\\alpha\\,\\delta w_{1} - \\beta\\,\\delta w_{2}\\bigr).}",
+    "lean_declaration": "PEGP.eq19",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Linearization.lean",
+    "declaration_line": 41,
+    "kernel_log_line": 994,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "20",
+    "labels": [],
+    "tex": "\\bm W :=\n\\begin{pmatrix}\n\\delta w_1\\\\\n\\delta w_2\n\\end{pmatrix}",
+    "lean_declaration": "PEGP.eq20",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 86,
+    "kernel_log_line": 1144,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "21",
+    "labels": [],
+    "tex": "w_{i}(x,t) \\;=\\; w_{i,0} + \\delta w_{i}(x,t),",
+    "lean_declaration": "PEGP.eq21",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 87,
+    "kernel_log_line": 1146,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "22",
+    "labels": [],
+    "tex": "\\partial_{t}w_{i} \n= \\partial_{t}(w_{i,0} + \\delta w_{i}) \n= \\underbrace{\\partial_{t}w_{i,0}}_{=0} + \\partial_{t}\\,\\delta w_{i} \n= \\partial_{t}\\,\\delta w_{i},",
+    "lean_declaration": "PEGP.eq22",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 88,
+    "kernel_log_line": 1148,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "23",
+    "labels": [],
+    "tex": "\\partial_{x}w_{i} \n= \\partial_{x}(w_{i,0} + \\delta w_{i}) \n= \\underbrace{\\partial_{x}w_{i,0}}_{=0} + \\partial_{x}\\,\\delta w_{i} \n= \\partial_{x}\\,\\delta w_{i}.",
+    "lean_declaration": "PEGP.eq23",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 90,
+    "kernel_log_line": 1150,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "24",
+    "labels": [],
+    "tex": "\\partial_{t}w_{i} + \\lambda_{i}^{0}\\,\\partial_{x}w_{i},",
+    "lean_declaration": "PEGP.eq24",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 93,
+    "kernel_log_line": 1152,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "25",
+    "labels": [],
+    "tex": "w_{i} &= w_{i,0} + \\delta w_{i}, \\\\",
+    "lean_declaration": "PEGP.eq25",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 94,
+    "kernel_log_line": 1154,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "26",
+    "labels": [],
+    "tex": "\\partial_{t} w_{i} &= \\partial_{t}\\,\\delta w_{i}, \\\\",
+    "lean_declaration": "PEGP.eq26",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 95,
+    "kernel_log_line": 1156,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "27",
+    "labels": [],
+    "tex": "\\partial_{x} w_{i} &= \\partial_{x}\\,\\delta w_{i}.",
+    "lean_declaration": "PEGP.eq27",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 96,
+    "kernel_log_line": 1158,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "28",
+    "labels": [],
+    "tex": "\\lambda_1(\\rho,v)&=v_0+\\delta v,\\\\",
+    "lean_declaration": "PEGP.eq28",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 97,
+    "kernel_log_line": 1160,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "29",
+    "labels": [],
+    "tex": "\\lambda_2(\\rho,v)&=v_0-\\rho_0P'(\\rho_0)+\\delta v\\notag\\\\\n&\\quad-\\bigl[P'(\\rho_0)+\\rho_0P''(\\rho_0)\\bigr]\\delta\\rho\n+\\revtwo{o(|\\delta\\rho|)}.",
+    "lean_declaration": "PEGP.eq29",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/RevisedSpeed.lean",
+    "declaration_line": 9,
+    "kernel_log_line": 1235,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "30",
+    "labels": [],
+    "tex": "\\lambda_1^0&=v_0,\\\\",
+    "lean_declaration": "PEGP.eq30",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 98,
+    "kernel_log_line": 1162,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "31",
+    "labels": [],
+    "tex": "\\lambda_2^0&=v_0-\\rho_0P'(\\rho_0).",
+    "lean_declaration": "PEGP.eq31",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 99,
+    "kernel_log_line": 1164,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "32",
+    "labels": [],
+    "tex": "\\begin{aligned}\n\\partial_t w_1 + \\lambda_1(\\rho,v)\\,\\partial_x w_1\n&= \\partial_t \\delta w_1 + \\lambda_1^{0}\\,\\partial_x \\delta w_1\n\\;+\\;\n\\big(\\partial_t w_{1,0} + \\lambda_1^{0}\\,\\partial_x w_{1,0}\\big)\n\\\\\n&\\quad+\\;\n\\Big[\\,(\\partial_\\rho \\lambda_1)_0\\,\\delta\\rho + (\\partial_v \\lambda_1)_0\\,\\delta v\\,\\Big]\\;\\partial_x w_{1,0}\n\\;+\\; \\mathcal{O}(\\delta^2).\n\\end{aligned}",
+    "lean_declaration": "PEGP.eq32",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Linearization.lean",
+    "declaration_line": 68,
+    "kernel_log_line": 1008,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "33",
+    "labels": [],
+    "tex": "\\partial_t\\delta w_1+\\lambda_1^0\\,\\partial_x\\delta w_1+\\mathcal O(\\delta^2).",
+    "lean_declaration": "PEGP.eq33",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Linearization.lean",
+    "declaration_line": 71,
+    "kernel_log_line": 1011,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "34",
+    "labels": [],
+    "tex": "w_{1}(\\rho,v)        &= w_{1,0} + \\delta w_{1} \\\\",
+    "lean_declaration": "PEGP.eq34",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 103,
+    "kernel_log_line": 1168,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "35",
+    "labels": [],
+    "tex": "\\lambda_{1}(\\rho,v) &= \\lambda_{1}^{0} + \\mathcal{O}(\\delta)",
+    "lean_declaration": "PEGP.eq35",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Linearization.lean",
+    "declaration_line": 58,
+    "kernel_log_line": 1002,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "36",
+    "labels": [
+      "eq:linPDE"
+    ],
+    "tex": "\\label{eq:linPDE}\n\\begin{cases}\n\\partial_t\\delta w_1 + \\lambda_1^0\\,\\partial_x \\delta w_1\n= \\dfrac{1}{\\tau}\\bigl(\\alpha\\,\\delta w_1 - \\beta\\,\\delta w_2\\bigr),\\\\[6pt]\n\\partial_t\\delta w_2 + \\lambda_2^0\\,\\partial_x \\delta w_2\n= \\dfrac{1}{\\tau}\\bigl(\\alpha\\,\\delta w_1 - \\beta\\,\\delta w_2\\bigr).\n\\end{cases}",
+    "lean_declaration": "PEGP.eq36",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/FirstVariation.lean",
+    "declaration_line": 55,
+    "kernel_log_line": 765,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "37",
+    "labels": [],
+    "tex": "\\bm W   &:= \\begin{pmatrix}\\delta w_1\\\\\\delta w_2\\end{pmatrix}\\,,\\\\",
+    "lean_declaration": "PEGP.eq37",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 113,
+    "kernel_log_line": 1171,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "38",
+    "labels": [],
+    "tex": "\\Lambda &:= \\begin{pmatrix} \\lambda_{1}^{0} & 0 \\\\[4pt] 0 & \\lambda_{2}^{0} \\end{pmatrix}\\,,\\\\",
+    "lean_declaration": "PEGP.eq38",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 114,
+    "kernel_log_line": 1173,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "39",
+    "labels": [],
+    "tex": "C       &:= \\begin{pmatrix}\n               \\alpha & -\\beta\\\\\n               \\alpha & -\\beta\n             \\end{pmatrix}\\,.",
+    "lean_declaration": "PEGP.eq39",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 115,
+    "kernel_log_line": 1175,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "40",
+    "labels": [
+      "eq:linPDE2"
+    ],
+    "tex": "\\label{eq:linPDE2}\n\\bigl[\\partial_t I_2 + \\Lambda\\,\\partial_x - \\tfrac{1}{\\tau} C \\bigr]\\bm W = \\bm 0.",
+    "lean_declaration": "PEGP.eq40",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 116,
+    "kernel_log_line": 1177,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "41",
+    "labels": [],
+    "tex": "\\mathcal{L} \\;:=\\;\\partial_{t} I_2 \\;+\\;\\Lambda\\,\\partial_{x} \\;-\\;\\frac{1}{\\tau}C.",
+    "lean_declaration": "PEGP.eq41",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Physics.lean",
+    "declaration_line": 122,
+    "kernel_log_line": 1182,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "42",
+    "labels": [],
+    "tex": "k_0\\bigl((x,t),(x',t')\\bigr)\n  &= \\sigma^2\n     \\exp\\!\\Biggl(\n       -\\tfrac{(x-x')^2}{2\\ell_x^2}\n       -\\tfrac{(t-t')^2}{2\\ell_t^2}\n     \\Biggr), \\\\",
+    "lean_declaration": "PEGP.eq42",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 12,
+    "kernel_log_line": 927,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "43",
+    "labels": [],
+    "tex": "s  &= (x,t), \\\\",
+    "lean_declaration": "PEGP.eq43",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 14,
+    "kernel_log_line": 930,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "44",
+    "labels": [],
+    "tex": "s' &= (x',t').",
+    "lean_declaration": "PEGP.eq44",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 15,
+    "kernel_log_line": 932,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "45",
+    "labels": [],
+    "tex": "K_0(s,s') := I_2 \\otimes k_0(s,s')\n          = \\begin{pmatrix}\n              k_0(s,s') & 0 \\\\ 0 & k_0(s,s')\n            \\end{pmatrix}.",
+    "lean_declaration": "PEGP.eq45",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 17,
+    "kernel_log_line": 934,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "46",
+    "labels": [],
+    "tex": "L_s=\\partial_t I_2+\\Lambda\\partial_x-\\frac1\\tau C\n=\\begin{pmatrix}D_{1,s}-a&b\\\\-a&D_{2,s}+b\\end{pmatrix},",
+    "lean_declaration": "PEGP.eq46",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 28,
+    "kernel_log_line": 936,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "47",
+    "labels": [],
+    "tex": "L_{s'}^\\top\n=\\begin{pmatrix}D_{1,s'}-a&-a\\\\b&D_{2,s'}+b\\end{pmatrix},\n\\qquad D_{i,s'}=\\partial_{t'}+\\lambda_i^0\\partial_{x'}.",
+    "lean_declaration": "PEGP.eq47",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 33,
+    "kernel_log_line": 939,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "48",
+    "labels": [
+      "eq:Klin"
+    ],
+    "tex": "\\label{eq:Klin}\nK_{\\mathrm{lin}}(s,s')\n=\\operatorname{Cov}\\bigl[LF(s),LF(s')\\bigr]\n:=L_s\\bigl[K_0(s,s')\\bigr]L_{s'}^\\top.",
+    "lean_declaration": "PEGP.eq48",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/GPPrior.lean",
+    "declaration_line": 82,
+    "kernel_log_line": 791,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "49",
+    "labels": [],
+    "tex": "\\sum_{j,k}c_j^\\top K_{\\mathrm{lin}}(s_j,s_k)c_k\n=\\operatorname{Var}\\!\\left[\\sum_jc_j^\\top LF(s_j)\\right]\\geq0.",
+    "lean_declaration": "PEGP.eq49",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 45,
+    "kernel_log_line": 941,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "50a",
+    "labels": [],
+    "tex": "k_{11}&=K_{tt'}+(\\lambda_1^0)^2K_{xx'}\n+\\lambda_1^0(K_{tx'}+K_{xt'})\\notag\\\\\n&\\quad-a\\bigl[K_t+K_{t'}+\\lambda_1^0(K_x+K_{x'})\\bigr]\n+(a^2+b^2)K,\\\\[3pt]",
+    "lean_declaration": "PEGP.eq50a",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 58,
+    "kernel_log_line": 947,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "50b",
+    "labels": [],
+    "tex": "k_{12}&=-a(K_t+\\lambda_1^0K_x)\n+b(K_{t'}+\\lambda_2^0K_{x'})+(a^2+b^2)K,\\\\[3pt]",
+    "lean_declaration": "PEGP.eq50b",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 62,
+    "kernel_log_line": 953,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "50c",
+    "labels": [],
+    "tex": "k_{21}&=-a(K_{t'}+\\lambda_1^0K_{x'})\n+b(K_t+\\lambda_2^0K_x)+(a^2+b^2)K,\\\\[3pt]",
+    "lean_declaration": "PEGP.eq50c",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 66,
+    "kernel_log_line": 958,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "50d",
+    "labels": [],
+    "tex": "k_{22}&=K_{tt'}+(\\lambda_2^0)^2K_{xx'}\n+\\lambda_2^0(K_{tx'}+K_{xt'})\\notag\\\\\n&\\quad+b\\bigl[K_t+K_{t'}+\\lambda_2^0(K_x+K_{x'})\\bigr]\n+(a^2+b^2)K.",
+    "lean_declaration": "PEGP.eq50d",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 70,
+    "kernel_log_line": 963,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "51",
+    "labels": [],
+    "tex": "k_{\\mathrm{res}}(s,s')\n  := \\sigma_{\\mathrm{res}}^2\n     \\exp\\!\\Bigl[-\\frac{(x-x')^2}{2\\tilde\\ell_x^2}\n                 -\\frac{(t-t')^2}{2\\tilde\\ell_t^2}\\Bigr],",
+    "lean_declaration": "PEGP.eq51",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 75,
+    "kernel_log_line": 969,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "52",
+    "labels": [],
+    "tex": "K_{\\mathrm{res}}(s,s') := k_{\\mathrm{res}}(s,s') I_2 = \n    \\begin{pmatrix}\n        k_{\\mathrm{res}}(s,s') & 0 \\\\\n        0 & k_{\\mathrm{res}}(s,s')\n    \\end{pmatrix}.",
+    "lean_declaration": "PEGP.eq52",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 77,
+    "kernel_log_line": 972,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "53",
+    "labels": [
+      "eq:residual_eigenvalue_bound"
+    ],
+    "tex": "\\label{eq:residual_eigenvalue_bound}\n\\lambda_{\\min}(\\mathbf K_{\\mathrm{phys}}+\\mathbf K_{\\mathrm{res}})\n\\geq\\lambda_{\\min}(\\mathbf K_{\\mathrm{phys}})\n+\\lambda_{\\min}(\\mathbf K_{\\mathrm{res}}).",
+    "lean_declaration": "PEGP.eq53",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Spectrum.lean",
+    "declaration_line": 18,
+    "kernel_log_line": 1349,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "54",
+    "labels": [],
+    "tex": "K_{\\mathrm{tot}}(s,s')=K_{\\mathrm{lin}}(s,s')+K_{\\mathrm{res}}(s,s').",
+    "lean_declaration": "PEGP.eq54",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Kernel.lean",
+    "declaration_line": 80,
+    "kernel_log_line": 974,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "55",
+    "labels": [],
+    "tex": "\\mathcal H_{\\mathrm{tot}}=\\mathcal H_{\\mathrm{lin}}+\\mathcal H_{\\mathrm{res}},\n\\qquad\n\\mathcal H_{\\mathrm{lin}}=\\{L_sh:h\\in\\mathcal H_{K_0}\\}.",
+    "lean_declaration": "PEGP.eq55",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Regularization.lean",
+    "declaration_line": 76,
+    "kernel_log_line": 1205,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "56",
+    "labels": [
+      "eq:additive_objective"
+    ],
+    "tex": "\\label{eq:additive_objective}\nJ(f_1,f_2)=\\|\\mathbf y-\\mathcal E(f_1+f_2)\\|_{\\Sigma_{y,\\mathrm{obs}}^{-1}}^2\n+\\|f_1\\|_{\\mathcal H_{\\mathrm{lin}}}^2\n+\\|f_2\\|_{\\mathcal H_{\\mathrm{res}}}^2,",
+    "lean_declaration": "PEGP.eq56",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Regularization.lean",
+    "declaration_line": 14,
+    "kernel_log_line": 1189,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "57",
+    "labels": [],
+    "tex": "\\operatorname{Var}\\bigl[(L_sZ_{\\mathrm{lin}})_i(s)\\bigr]>0.",
+    "lean_declaration": "PEGP.eq57",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/GPPrior.lean",
+    "declaration_line": 88,
+    "kernel_log_line": 802,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "58",
+    "labels": [
+      "eq:linearization_remainder"
+    ],
+    "tex": "\\label{eq:linearization_remainder}\n\\mathcal N(\\bm w_0+\\bm W)=L_s\\bm W+\\bm R(\\bm W),\n\\qquad\n\\max_i\\sup_{\\mathcal X}|R_i(\\bm W)|\\le C_{\\mathcal N}\\varepsilon^2.",
+    "lean_declaration": "PEGP.eq58",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Remainder.lean",
+    "declaration_line": 27,
+    "kernel_log_line": 1213,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "59",
+    "labels": [],
+    "tex": "L_s\\bm W^\\dagger=-\\bm R(\\bm W^\\dagger).",
+    "lean_declaration": "PEGP.eq59",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Remainder.lean",
+    "declaration_line": 115,
+    "kernel_log_line": 1228,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "60",
+    "labels": [],
+    "tex": "\\mathbf{K}_{uu}=\\bigl[K_{\\mathrm{tot}}(\\bm z_m,\\bm z_{m'})\\bigr]_{m,m'=1}^{M}",
+    "lean_declaration": "PEGP.eq60",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 13,
+    "kernel_log_line": 858,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "61",
+    "labels": [],
+    "tex": "\\mathbf{K}_{uf}=\\bigl[K_{\\mathrm{tot}}(\\bm z_m,s_i)\\bigr]_{m=1,\\dots,M}^{\\,i=1,\\dots,N}",
+    "lean_declaration": "PEGP.eq61",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 14,
+    "kernel_log_line": 861,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "62",
+    "labels": [],
+    "tex": "\\mathbf{K}_{fu}=\\mathbf{K}_{uf}^{\\top}",
+    "lean_declaration": "PEGP.eq62",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 15,
+    "kernel_log_line": 864,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "63",
+    "labels": [],
+    "tex": "\\mathbf{K}_{ff}=\\bigl[K_{\\mathrm{tot}}(s_i,s_j)\\bigr]_{i,j=1}^{N}",
+    "lean_declaration": "PEGP.eq63",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 18,
+    "kernel_log_line": 867,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "64",
+    "labels": [],
+    "tex": "\\mathbf{Q}_{ff}^{\\perp}=\\mathbf{K}_{ff}-\\mathbf{K}_{fu}\\,\\mathbf{K}_{uu}^{-1}\\,\\mathbf{K}_{uf},",
+    "lean_declaration": "PEGP.eq64",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/SchurPrior.lean",
+    "declaration_line": 23,
+    "kernel_log_line": 1252,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "65",
+    "labels": [],
+    "tex": "q(\\bm u)=\\mathcal N(\\bm m,\\mathbf S),\\qquad \\bm m\\in\\mathbb R^{2M},\\ \\mathbf S\\in\\mathbb R^{2M\\times 2M}\\ \\text{positive definite}.",
+    "lean_declaration": "PEGP.eq65",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 33,
+    "kernel_log_line": 873,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "66",
+    "labels": [],
+    "tex": "\\mathbb{E}_{q}[\\bm f]=\\mathbf{K}_{fu}\\,\\mathbf{K}_{uu}^{-1}\\,\\bm m.",
+    "lean_declaration": "PEGP.eq66",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 68,
+    "kernel_log_line": 885,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "67",
+    "labels": [],
+    "tex": "\\begin{aligned}\n\\mathrm{Cov}_{q}[\\bm f]\n&=\\mathbf{Q}_{ff}^{\\perp}\n+\\mathbf{K}_{fu}\\,\\mathbf{K}_{uu}^{-1}\\,\\mathbf S\\,\\mathbf{K}_{uu}^{-1}\\,\\mathbf{K}_{uf}\\\\\n&=\\mathbf{K}_{ff}\n+\\mathbf{K}_{fu}\\,\\mathbf{K}_{uu}^{-1}\\,(\\mathbf S-\\mathbf{K}_{uu})\\,\\mathbf{K}_{uu}^{-1}\\,\\mathbf{K}_{uf}.\n\\end{aligned}",
+    "lean_declaration": "PEGP.eq67",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 111,
+    "kernel_log_line": 894,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "68",
+    "labels": [],
+    "tex": "p(y_i\\mid f_i)=\\mathcal N(y_i\\mid f_i,\\sigma_{y,i}^2),\\qquad\n\\sigma_{y,i}^2\\in\\{\\sigma_{y,1}^2,\\sigma_{y,2}^2\\}.",
+    "lean_declaration": "PEGP.eq68",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 124,
+    "kernel_log_line": 901,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "69",
+    "labels": [],
+    "tex": "\\mathcal L=\\mathbb{E}_{q(\\bm f)}\\!\\bigl[\\log p(\\mathbf y\\mid\\bm f)\\bigr]\n-\\mathrm{KL}\\!\\bigl[q(\\bm u)\\,\\|\\,p(\\bm u)\\bigr].",
+    "lean_declaration": "PEGP.eq69",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 129,
+    "kernel_log_line": 903,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "70",
+    "labels": [],
+    "tex": "\\mathbb{E}_{q(\\bm f)}\\!\\bigl[\\log p(\\mathbf y\\mid\\bm f)\\bigr]\n=-\\tfrac12\\sum_{i=1}^{n_{\\mathrm{obs}}}\\!\\Bigl[\n\\log\\!\\bigl(2\\pi\\,\\sigma_{y,i}^2\\bigr)\n+\\tfrac{(y_i-\\mu_{f,i})^2+\\Sigma_{f,ii}}{\\sigma_{y,i}^2}\n\\Bigr].",
+    "lean_declaration": "PEGP.eq70",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Likelihood.lean",
+    "declaration_line": 15,
+    "kernel_log_line": 979,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "71",
+    "labels": [],
+    "tex": "\\mathrm{KL}\\!\\bigl[q(\\bm u)\\,\\|\\,p(\\bm u)\\bigr]\n=\\tfrac12\\Bigl[\n\\log\\tfrac{\\lvert \\mathbf{K}_{uu}\\rvert}{\\lvert \\mathbf S\\rvert}\n-2M+\\mathrm{tr}\\!\\bigl(\\mathbf{K}_{uu}^{-1}\\mathbf S\\bigr)\n+\\bm m^{\\!\\top}\\mathbf{K}_{uu}^{-1}\\bm m\n\\Bigr].",
+    "lean_declaration": "PEGP.eq71",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/GaussianKL.lean",
+    "declaration_line": 46,
+    "kernel_log_line": 822,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "72",
+    "labels": [],
+    "tex": "q\\bigl(f(s_*)\\bigr) \n  &= \\int p\\bigl(f(s_*)\\mid \\bm u\\bigr)\\,q(\\bm u)\\,d\\bm u\n     = \\mathcal{N}\\bigl(\\mu_*,\\,\\Sigma_*\\bigr) \\\\",
+    "lean_declaration": "PEGP.eq72",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 133,
+    "kernel_log_line": 908,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "73",
+    "labels": [],
+    "tex": "\\mu_* \n  &= \\mathbf{k}_{*u}\\,\\mathbf{K}_{uu}^{-1}\\,\\bm m \\\\",
+    "lean_declaration": "PEGP.eq73",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 146,
+    "kernel_log_line": 916,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "74",
+    "labels": [],
+    "tex": "\\Sigma_* \n  &= K_{\\mathrm{tot}}(s_*,s_*) \n     - \\mathbf{k}_{*u}\\,\\mathbf{K}_{uu}^{-1}\\,\\bigl(\\mathbf{K}_{uu} - \\mathbf{S}\\bigr)\\,\n        \\mathbf{K}_{uu}^{-1}\\,\\mathbf{k}_{u*}",
+    "lean_declaration": "PEGP.eq74",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Inference.lean",
+    "declaration_line": 149,
+    "kernel_log_line": 921,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "75",
+    "labels": [],
+    "tex": "g(w_1,w_2)=\\bigl(P^{-1}(w_1-w_2),w_2\\bigr),",
+    "lean_declaration": "PEGP.eq75",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 8,
+    "kernel_log_line": 694,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "76",
+    "labels": [],
+    "tex": "p\\bigl((\\rho_*,v_*)\\mid\\mathcal D\\bigr)\n\\approx\\mathcal N\\!\\left(g(\\mu_w),\nJ_g(\\mu_w)(\\Sigma_w+\\Lambda_w)J_g(\\mu_w)^\\top\\right).",
+    "lean_declaration": "PEGP.eq76",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Delta.lean",
+    "declaration_line": 15,
+    "kernel_log_line": 670,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "77",
+    "labels": [],
+    "tex": "\\begin{pmatrix}\\mu_\\rho\\\\\\mu_v\\end{pmatrix}\n\\approx\n\\begin{pmatrix}\\rho_0-P(\\rho_0)/P'(\\rho_0)\\\\0\\end{pmatrix}\n+A\\begin{pmatrix}\\mu_{w_1}\\\\\\mu_{w_2}\\end{pmatrix},\n\\qquad\nA=\\begin{pmatrix}1/P'(\\rho_0)&-1/P'(\\rho_0)\\\\0&1\\end{pmatrix}.",
+    "lean_declaration": "PEGP.eq77",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 30,
+    "kernel_log_line": 701,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "78",
+    "labels": [],
+    "tex": "\\rho=\\frac{T}{\\Delta x\\,\\Delta t},\\qquad\nq=\\frac{D}{\\Delta x\\,\\Delta t},\\qquad\nv=\\frac{D}{T}.",
+    "lean_declaration": "PEGP.eq78",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Section4.lean",
+    "declaration_line": 14,
+    "kernel_log_line": 1254,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "79",
+    "labels": [],
+    "tex": "\\revise{\\Omega := \\Omega_{\\mathrm{eval}} = \\Omega_{\\mathrm{gt}}\\setminus\\Omega_{\\mathrm{obs}}}, \\qquad\n  N = |\\Omega|.",
+    "lean_declaration": "PEGP.eq79",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 38,
+    "kernel_log_line": 705,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "80",
+    "labels": [
+      "eq:mae"
+    ],
+    "tex": "\\mathrm{MAE}\n  &= \\frac{1}{N}\\,\n     \\sum_{(i,j)\\in\\Omega} \\bigl|\\,\\hat y_{ij}-y_{ij}\\bigr|, \\label{eq:mae}\\\\",
+    "lean_declaration": "PEGP.eq80",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 44,
+    "kernel_log_line": 708,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "81",
+    "labels": [
+      "eq:rmse"
+    ],
+    "tex": "\\mathrm{RMSE}\n  &= \\sqrt{     \\frac{1}{N}\\,\n     \\sum_{(i,j)\\in\\Omega} \\bigl(\\hat y_{ij}-y_{ij}\\bigr)^2 }. \\label{eq:rmse}",
+    "lean_declaration": "PEGP.eq81",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 46,
+    "kernel_log_line": 711,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "82",
+    "labels": [],
+    "tex": "c_{\\mathrm{slow}}\\leq c_{\\mathrm{eq}}=v_0+\\rho_0V'(\\rho_0)\\leq v_0,\n\\qquad c_{\\mathrm{slow}}=v_0-\\rho_0P'(\\rho_0),",
+    "lean_declaration": "PEGP.eq82",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 48,
+    "kernel_log_line": 714,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "83",
+    "labels": [
+      "eq:nullspace_floor"
+    ],
+    "tex": "\\label{eq:nullspace_floor}\nF(A)=\\min_{A\\bm z=\\bm 0}\\frac{\\lVert\\bm y-\\bm z\\rVert}{\\sqrt{2N}}",
+    "lean_declaration": "PEGP.eq83",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Section4.lean",
+    "declaration_line": 24,
+    "kernel_log_line": 1262,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "84",
+    "labels": [],
+    "tex": "\\mathrm{CKA}(\\mathbf K_{\\mathrm{phys}},\\mathbf K_{\\mathrm{res}})=\n\\frac{\\langle\\tilde{\\mathbf K}_{\\mathrm{phys}},\\tilde{\\mathbf K}_{\\mathrm{res}}\\rangle_F}{\\lVert\\tilde{\\mathbf K}_{\\mathrm{phys}}\\rVert_F\\,\\lVert\\tilde{\\mathbf K}_{\\mathrm{res}}\\rVert_F},",
+    "lean_declaration": "PEGP.eq84",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Section4.lean",
+    "declaration_line": 59,
+    "kernel_log_line": 1273,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex",
+    "note": "Equals the linear CKA of feature matrices: PEGP.ckaKernelLinear, PEGP.ckaFeature."
+  },
+  {
+    "number": "85",
+    "labels": [],
+    "tex": "U_{\\mathrm{phys}}^\\top U_{\\mathrm{res}}=U\\,\\mathrm{diag}(\\sigma_1,\\ldots,\\sigma_r)\\,V^\\top,\n\\qquad\n\\theta_i=\\frac{180}{\\pi}\\arccos(\\sigma_i)\\ \\ \\text{(in degrees)}.",
+    "lean_declaration": "PEGP.eq85",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Section4.lean",
+    "declaration_line": 174,
+    "kernel_log_line": 1294,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex",
+    "note": "Uses PEGP.principalSVD and PEGP.principalDegreesDef."
+  },
+  {
+    "number": "86",
+    "labels": [],
+    "tex": "u=w_2,",
+    "lean_declaration": "PEGP.eq86",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 69,
+    "kernel_log_line": 726,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "87",
+    "labels": [],
+    "tex": "\\rho=P^{-1}(w_1-w_2).",
+    "lean_declaration": "PEGP.eq87",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 70,
+    "kernel_log_line": 728,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "88",
+    "labels": [],
+    "tex": "\\Sigma_w^{\\mathrm{tot}}\n=\n\\Sigma_w^{\\mathrm{pred}}+\\Lambda_w",
+    "lean_declaration": "PEGP.eq88",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 73,
+    "kernel_log_line": 730,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "89",
+    "labels": [],
+    "tex": "\\widehat{\\rho}\n=\nP^{-1}(\\mu_{w_1}-\\mu_{w_2}).",
+    "lean_declaration": "PEGP.eq89",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 74,
+    "kernel_log_line": 732,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "90",
+    "labels": [],
+    "tex": "\\sigma_{u,\\mathrm{ARZ,obs}}^2(t,x)\n&=\nj_u\\Sigma_w^{\\mathrm{tot}}(t,x)j_u^\\top\n=\n\\left(\\Sigma_w^{\\mathrm{tot}}(t,x)\\right)_{22},\n\\\\",
+    "lean_declaration": "PEGP.eq90",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 75,
+    "kernel_log_line": 734,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "91",
+    "labels": [],
+    "tex": "\\sigma_{\\rho,\\mathrm{ARZ,obs}}^2(t,x)\n&\\approx\nj_\\rho\\Sigma_w^{\\mathrm{tot}}(t,x)j_\\rho^\\top,",
+    "lean_declaration": "PEGP.eq91",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Delta.lean",
+    "declaration_line": 24,
+    "kernel_log_line": 675,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "92",
+    "labels": [],
+    "tex": "j_u=[0,1],\n\\qquad\nj_\\rho=\n\\left[\n\\frac{1}{P'(\\widehat{\\rho})},\n-\\frac{1}{P'(\\widehat{\\rho})}\n\\right].",
+    "lean_declaration": "PEGP.eq92",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 82,
+    "kernel_log_line": 737,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "93",
+    "labels": [],
+    "tex": "\\sigma_{u,\\mathrm{LWR,obs}}^2(t,x)\n&=\ns_u^2\n\\left(\n\\sigma_z^{2(u)}(t,x)+\\lambda_{u,z}\n\\right),\n\\\\",
+    "lean_declaration": "PEGP.eq93",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 90,
+    "kernel_log_line": 742,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "94",
+    "labels": [],
+    "tex": "\\sigma_{\\rho,\\mathrm{LWR,obs}}^2(t,x)\n&=\ns_r^2\n\\left(\n\\sigma_z^{2(r)}(t,x)+\\lambda_{r,z}\n\\right).",
+    "lean_declaration": "PEGP.eq94",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 96,
+    "kernel_log_line": 748,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "95",
+    "labels": [],
+    "tex": "\\sigma_{\\rho,\\mathrm{LWR,obs}}^2\n\\approx\ns_r^2\\lambda_{r,z},\n\\qquad\n\\sigma_{u,\\mathrm{LWR,obs}}^2\n\\approx\ns_u^2\\lambda_{u,z}.",
+    "lean_declaration": "PEGP.eq95",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Evaluation.lean",
+    "declaration_line": 99,
+    "kernel_log_line": 754,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.1",
+    "labels": [
+      "lwrUQ1"
+    ],
+    "tex": "\\label{lwrUQ1}\ny^{(r)}_z=\\frac{\\rho-m_r}{s_r}.",
+    "lean_declaration": "PEGP.eqB1",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 11,
+    "kernel_log_line": 83,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.2",
+    "labels": [],
+    "tex": "y^{(u)}_z=\\frac{u-m_u}{s_u}.",
+    "lean_declaration": "PEGP.eqB2",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 12,
+    "kernel_log_line": 85,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.3",
+    "labels": [],
+    "tex": "\\mu_{\\rho}(t,x)=m_r+s_r\\,\\mu^{(r)}_z(t,x).",
+    "lean_declaration": "PEGP.eqB3",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 20,
+    "kernel_log_line": 89,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.4",
+    "labels": [],
+    "tex": "\\mu_{v}(t,x)=m_u+s_u\\,\\mu^{(u)}_z(t,x).",
+    "lean_declaration": "PEGP.eqB4",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 24,
+    "kernel_log_line": 92,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.5",
+    "labels": [],
+    "tex": "\\sigma_{\\rho,\\text{lat}}^{2}(t,x)=s_r^{2}\\,\\sigma^{2\\,(r)}_z(t,x).",
+    "lean_declaration": "PEGP.eqB5",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 28,
+    "kernel_log_line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.6",
+    "labels": [],
+    "tex": "\\sigma_{v,\\text{lat}}^{2}(t,x)=s_u^{2}\\,\\sigma^{2\\,(u)}_z(t,x).",
+    "lean_declaration": "PEGP.eqB6",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 32,
+    "kernel_log_line": 99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.7",
+    "labels": [],
+    "tex": "\\sigma_{\\rho,\\text{obs}}^{2}(t,x)=s_r^{2}\\,\\bigl(\\sigma^{2\\,(r)}_z(t,x)+\\lambda_{r,z}\\bigr).",
+    "lean_declaration": "PEGP.eqB7",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 36,
+    "kernel_log_line": 103,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.8",
+    "labels": [
+      "lwrUQ2"
+    ],
+    "tex": "\\label{lwrUQ2}\n\\sigma_{v,\\text{obs}}^{2}(t,x)=s_u^{2}\\,\\bigl(\\sigma^{2\\,(u)}_z(t,x)+\\lambda_{u,z}\\bigr).",
+    "lean_declaration": "PEGP.eqB8",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 39,
+    "kernel_log_line": 109,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.9",
+    "labels": [
+      "arzUQ1"
+    ],
+    "tex": "\\label{arzUQ1}\n\\bigl(\\mu^{\\text{pred}}_{w,z},\\Sigma^{\\text{pred}}_{w,z}\\bigr).",
+    "lean_declaration": "PEGP.eqB9",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 46,
+    "kernel_log_line": 115,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.10",
+    "labels": [],
+    "tex": "\\mu^{\\text{pred}}_{w,z}=\\begin{bmatrix}\\mu_{1,z}\\\\ \\mu_{2,z}\\end{bmatrix}.",
+    "lean_declaration": "PEGP.eqB10",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 48,
+    "kernel_log_line": 118,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.11",
+    "labels": [],
+    "tex": "\\Sigma^{\\text{pred}}_{w,z}=\n\\begin{bmatrix}s_{11,z}&s_{12,z}\\\\ s_{12,z}&s_{22,z}\\end{bmatrix}.",
+    "lean_declaration": "PEGP.eqB11",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 50,
+    "kernel_log_line": 120,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.12",
+    "labels": [],
+    "tex": "\\mu^{\\text{pred}}_{w}=m+D\\,\\mu^{\\text{pred}}_{w,z}.",
+    "lean_declaration": "PEGP.eqB12",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 58,
+    "kernel_log_line": 123,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.13",
+    "labels": [],
+    "tex": "\\Sigma^{\\text{pred}}_{w}=D\\,\\Sigma^{\\text{pred}}_{w,z}\\,D.",
+    "lean_declaration": "PEGP.eqB13",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 61,
+    "kernel_log_line": 127,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.14",
+    "labels": [],
+    "tex": "\\Lambda_{w}=D\\,\\Lambda_{w,z}\\,D.",
+    "lean_declaration": "PEGP.eqB14",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 66,
+    "kernel_log_line": 131,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.15",
+    "labels": [],
+    "tex": "\\Sigma^{\\text{tot}}_{w}(t,x)=\\Sigma^{\\text{pred}}_{w}(t,x)+\\Lambda_{w}.",
+    "lean_declaration": "PEGP.eqB15",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 71,
+    "kernel_log_line": 135,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.16",
+    "labels": [],
+    "tex": "g(w_1,w_2)&=\\bigl(P^{-1}(w_1-w_2),w_2\\bigr),",
+    "lean_declaration": "PEGP.eqB16",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 75,
+    "kernel_log_line": 138,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.17",
+    "labels": [],
+    "tex": "\\widehat\\rho&=P^{-1}(\\mu_{w_1}-\\mu_{w_2}).",
+    "lean_declaration": "PEGP.eqB17",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 77,
+    "kernel_log_line": 140,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.18",
+    "labels": [],
+    "tex": "J_g(\\mu_w)=\n\\begin{pmatrix}\n1/P'(\\widehat\\rho)&-1/P'(\\widehat\\rho)\\\\\n0&1\n\\end{pmatrix}.",
+    "lean_declaration": "PEGP.eqB18",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 81,
+    "kernel_log_line": 142,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.19",
+    "labels": [],
+    "tex": "\\Sigma^{\\text{obs}}_{\\rho,u}(t,x)\n\\;\\approx\\;\nJ_g(\\mu_w)\\,\\bigl(\\Sigma^{\\text{pred}}_{w}(t,x)+\\Lambda_w\\bigr)\\,J_g(\\mu_w)^\\top.",
+    "lean_declaration": "PEGP.eqB19",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 95,
+    "kernel_log_line": 153,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.20",
+    "labels": [
+      "arzUQ2"
+    ],
+    "tex": "\\label{arzUQ2}\n\\sigma_v^{2}(t,x) &= \\mathrm{Var}[u](t,x)\n= j_u\\,\\Sigma^{\\text{tot}}_{w}(t,x)\\,j_u^\\top\n= \\bigl(\\Sigma^{\\text{tot}}_{w}(t,x)\\bigr)_{22},",
+    "lean_declaration": "PEGP.eqB20",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 107,
+    "kernel_log_line": 160,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "B.21",
+    "labels": [],
+    "tex": "\\sigma_\\rho^{2}(t,x) \n&\\approx j_\\rho\\,\\Sigma^{\\text{tot}}_{w}(t,x)\\,j_\\rho^\\top\n= \n\\begin{bmatrix} \\tfrac{1}{P'(\\widehat\\rho)} & -\\tfrac{1}{P'(\\widehat\\rho)} \\end{bmatrix}\n\\Sigma^{\\text{tot}}_{w}(t,x)\n\\begin{bmatrix} \\tfrac{1}{P'(\\widehat\\rho)} \\\\[2pt] -\\tfrac{1}{P'(\\widehat\\rho)} \\end{bmatrix}.",
+    "lean_declaration": "PEGP.eqB21",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixB.lean",
+    "declaration_line": 112,
+    "kernel_log_line": 163,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.1",
+    "labels": [
+      "eq:lwr_original_cn"
+    ],
+    "tex": "\\label{eq:lwr_original_cn}\n\\partial_t \\rho + \\partial_x q(\\rho) &= 0\\,,",
+    "lean_declaration": "PEGP.eqC1",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 14,
+    "kernel_log_line": 169,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.2",
+    "labels": [],
+    "tex": "q(\\rho)                                &= \\rho\\,V(\\rho)\\,.",
+    "lean_declaration": "PEGP.eqC2",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 16,
+    "kernel_log_line": 172,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.3",
+    "labels": [],
+    "tex": "v_0:=V(\\rho_0).",
+    "lean_declaration": "PEGP.eqC3",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 19,
+    "kernel_log_line": 174,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.4",
+    "labels": [
+      "eq:lwr_perturb_cn"
+    ],
+    "tex": "\\label{eq:lwr_perturb_cn}\n\\rho &= \\rho_0 + \\delta\\rho\\,,",
+    "lean_declaration": "PEGP.eqC4",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 20,
+    "kernel_log_line": 176,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.5",
+    "labels": [],
+    "tex": "v    &= v_0 + \\delta v = V(\\rho_0) + V'(\\rho_0)\\,\\delta\\rho\\,.",
+    "lean_declaration": "PEGP.eqC5",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 23,
+    "kernel_log_line": 178,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.6",
+    "labels": [
+      "eq:lwr_flux_taylor_cn"
+    ],
+    "tex": "\\label{eq:lwr_flux_taylor_cn}\nq(\\rho)      &\\approx q(\\rho_0) + q'(\\rho_0)\\,\\delta\\rho\\,,",
+    "lean_declaration": "PEGP.eqC6",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 30,
+    "kernel_log_line": 182,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.7",
+    "labels": [],
+    "tex": "q'(\\rho_0)   &= V(\\rho_0) + \\rho_0\\,V'(\\rho_0) =: \\lambda_0\\,.",
+    "lean_declaration": "PEGP.eqC7",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 40,
+    "kernel_log_line": 186,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.8",
+    "labels": [
+      "eq:lwr_linear_pde_cn"
+    ],
+    "tex": "\\label{eq:lwr_linear_pde_cn}\n\\partial_t\\delta\\rho + \\lambda_0\\,\\partial_x\\delta\\rho \\; = \\; 0,",
+    "lean_declaration": "PEGP.eqC8",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 59,
+    "kernel_log_line": 189,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.9",
+    "labels": [
+      "eq:lwr_operator_cn"
+    ],
+    "tex": "\\label{eq:lwr_operator_cn}\n\\mathcal L_{LWR} \\; : = \\; \\partial_t + \\lambda_0\\,\\partial_x,\n\\quad\\Longrightarrow\\quad\n\\mathcal L_{LWR}\\,\\delta\\rho = 0.",
+    "lean_declaration": "PEGP.eqC9",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 87,
+    "kernel_log_line": 206,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.10",
+    "labels": [
+      "eq:lwr_se_base_cn"
+    ],
+    "tex": "\\label{eq:lwr_se_base_cn}\nk_0(s,s') &= \\sigma^2\n\\exp\\! \\Bigl[\n-\\tfrac{(x-x')^2}{2\\ell_x^2}\n-\\tfrac{(t-t')^2}{2\\ell_t^2}\n\\Bigr],",
+    "lean_declaration": "PEGP.eqC10",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 96,
+    "kernel_log_line": 212,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.11",
+    "labels": [],
+    "tex": "s &= (x,t).",
+    "lean_declaration": "PEGP.eqC11",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 98,
+    "kernel_log_line": 215,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.12",
+    "labels": [
+      "eq:lwr_operator_kernel_cn"
+    ],
+    "tex": "\\label{eq:lwr_operator_kernel_cn}\nK_{\\mathrm{lin-LWR}}(s,s')\n:=\\mathcal L_{s-LWR}\\bigl[k_0(s,s')\\bigr]\\mathcal L_{s'-LWR}^{\\!\\top}.",
+    "lean_declaration": "PEGP.eqC12",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 106,
+    "kernel_log_line": 217,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.13",
+    "labels": [
+      "eq:lwr_kernel_explicit"
+    ],
+    "tex": "\\label{eq:lwr_kernel_explicit}\nK_{\\mathrm{lin-LWR}}(s,s')=\n\\left[\\frac{1}{\\ell_t^2}+\\frac{\\lambda_0^2}{\\ell_x^2}\n-\\left(\\frac{\\Delta t}{\\ell_t^2}+\\frac{\\lambda_0\\Delta x}{\\ell_x^2}\\right)^2\\right]k_0(s,s').",
+    "lean_declaration": "PEGP.eqC13",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 216,
+    "kernel_log_line": 233,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.14",
+    "labels": [],
+    "tex": "Z_\\rho=\\sqrt{w_f}\\,\\mathcal L_{c_f}F_f+\\sqrt{1-w_f}\\,\\mathcal L_{-c_b}F_b,\\qquad 0\\le w_f\\le1.",
+    "lean_declaration": "PEGP.eqC14",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 259,
+    "kernel_log_line": 260,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.15",
+    "labels": [],
+    "tex": "k_{\\mathrm{mix}}(s,s')=\\operatorname{Cov}\\bigl[Z_\\rho(s),Z_\\rho(s')\\bigr]=w_f\\,k_{c_f}(s,s')+(1-w_f)\\,k_{-c_b}(s,s'),",
+    "lean_declaration": "PEGP.eqC15",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 268,
+    "kernel_log_line": 265,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.16",
+    "labels": [
+      "eq:lwr_total_cov_cn"
+    ],
+    "tex": "\\label{eq:lwr_total_cov_cn}\nK_{\\mathrm{tot-LWR}}(s,s')=\n k_{\\mathrm{mix}}(s,s')\\bm b\\bm b^\\top\n +\\begin{pmatrix}k_{\\mathrm{res},\\rho}(s,s')&0\\\\0&k_{\\mathrm{res},v}(s,s')\\end{pmatrix}.",
+    "lean_declaration": "PEGP.eqC16",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 301,
+    "kernel_log_line": 288,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.17",
+    "labels": [],
+    "tex": "\\bm\\mu_*&=m_y+D_y\\bm\\mu_{*,z},",
+    "lean_declaration": "PEGP.eqC17",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 350,
+    "kernel_log_line": 308,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.18",
+    "labels": [],
+    "tex": "\\Sigma_{*,\\mathrm{lat}}&=D_y\\Sigma_{*,z}D_y^\\top,",
+    "lean_declaration": "PEGP.eqC18",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 354,
+    "kernel_log_line": 311,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "C.19",
+    "labels": [],
+    "tex": "\\Sigma_{*,\\mathrm{obs}}&=D_y(\\Sigma_{*,z}+\\Lambda_{y,z})D_y^\\top.",
+    "lean_declaration": "PEGP.eqC19",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixC.lean",
+    "declaration_line": 359,
+    "kernel_log_line": 314,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.1",
+    "labels": [],
+    "tex": "\\boldsymbol{\\mu}(X)=K_{XZ}\\boldsymbol{\\alpha}",
+    "lean_declaration": "PEGP.eqA1",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 20,
+    "kernel_log_line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.2",
+    "labels": [],
+    "tex": "\\boldsymbol{\\alpha}=(K_{ZZ})^{-1}\\boldsymbol{\\mu}(Z)",
+    "lean_declaration": "PEGP.eqA2",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 15,
+    "kernel_log_line": 7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.3",
+    "labels": [],
+    "tex": "K_{XZ}=K^{\\text{phys}}_{XZ}+K^{\\text{res}}_{XZ}",
+    "lean_declaration": "PEGP.eqA3",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 24,
+    "kernel_log_line": 14,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.4",
+    "labels": [],
+    "tex": "\\boldsymbol{\\mu}_{\\text{phys}}=K^{\\text{phys}}_{XZ}\\boldsymbol{\\alpha}",
+    "lean_declaration": "PEGP.eqA4",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 27,
+    "kernel_log_line": 17,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.5",
+    "labels": [],
+    "tex": "\\boldsymbol{\\mu}_{\\text{res}}=K^{\\text{res}}_{XZ}\\boldsymbol{\\alpha}",
+    "lean_declaration": "PEGP.eqA5",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 28,
+    "kernel_log_line": 20,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.6",
+    "labels": [],
+    "tex": "k_{\\mathrm{mix}}(s,s')&=w_f L_{f,s}L_{f,s'}k_0(s,s')\n +(1-w_f)L_{b,s}L_{b,s'}k_0(s,s'),\\qquad 0\\le w_f\\le1,",
+    "lean_declaration": "PEGP.eqA6",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 37,
+    "kernel_log_line": 26,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.7",
+    "labels": [],
+    "tex": "K^{\\mathrm{phys}}_{XZ}&=\n\\left[k_{\\mathrm{mix}}(s,s')\\bm b\\bm b^\\top\\right]_{s\\in X,\\,s'\\in Z}.",
+    "lean_declaration": "PEGP.eqA7",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 39,
+    "kernel_log_line": 29,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.8",
+    "labels": [],
+    "tex": "K^{\\mathrm{phys}}_{XZ}\n=\\left[L_s\\{k_0(s,s')I_2\\}L_{s'}^\\top\\right]_{s\\in X,\\,s'\\in Z}.",
+    "lean_declaration": "PEGP.eqA8",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 45,
+    "kernel_log_line": 34,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.9",
+    "labels": [],
+    "tex": "\\boldsymbol{\\mu},\\ \\boldsymbol{\\mu}_{\\text{phys}},\\ \\boldsymbol{\\mu}_{\\text{res}}\\in\\mathbb{R}^m",
+    "lean_declaration": "PEGP.eqA9",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 52,
+    "kernel_log_line": 38,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.10",
+    "labels": [],
+    "tex": "\\boldsymbol{\\mu}=\\boldsymbol{\\mu}_{\\text{phys}}+\\boldsymbol{\\mu}_{\\text{res}}",
+    "lean_declaration": "PEGP.eqA10",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 54,
+    "kernel_log_line": 41,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.11",
+    "labels": [],
+    "tex": "S_{\\text{phys}}=\\frac{\\boldsymbol{\\mu}^\\top\\boldsymbol{\\mu}_{\\text{phys}}}{\\|\\boldsymbol{\\mu}\\|_2^2}",
+    "lean_declaration": "PEGP.eqA11",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 62,
+    "kernel_log_line": 44,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.12",
+    "labels": [],
+    "tex": "S_{\\text{res}}=\\frac{\\boldsymbol{\\mu}^\\top\\boldsymbol{\\mu}_{\\text{res}}}{\\|\\boldsymbol{\\mu}\\|_2^2}",
+    "lean_declaration": "PEGP.eqA12",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 63,
+    "kernel_log_line": 46,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.13",
+    "labels": [],
+    "tex": "S_{\\text{phys}}+S_{\\text{res}}=1",
+    "lean_declaration": "PEGP.eqA13",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 71,
+    "kernel_log_line": 48,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.14",
+    "labels": [],
+    "tex": "E_{\\text{phys}}=\\frac{\\|\\boldsymbol{\\mu}_{\\text{phys}}\\|_2^2}{\\|\\boldsymbol{\\mu}\\|_2^2}",
+    "lean_declaration": "PEGP.eqA14",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 76,
+    "kernel_log_line": 51,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.15",
+    "labels": [],
+    "tex": "E_{\\text{res}}=\\frac{\\|\\boldsymbol{\\mu}_{\\text{res}}\\|_2^2}{\\|\\boldsymbol{\\mu}\\|_2^2}",
+    "lean_declaration": "PEGP.eqA15",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 77,
+    "kernel_log_line": 53,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.16",
+    "labels": [],
+    "tex": "\\|\\boldsymbol{\\mu}\\|_2^2=\\|\\boldsymbol{\\mu}_{\\text{phys}}\\|_2^2+\\|\\boldsymbol{\\mu}_{\\text{res}}\\|_2^2\n+2\\,\\boldsymbol{\\mu}_{\\text{phys}}^\\top\\boldsymbol{\\mu}_{\\text{res}}",
+    "lean_declaration": "PEGP.eqA16",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 78,
+    "kernel_log_line": 55,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.17",
+    "labels": [],
+    "tex": "\\text{Joint ratio}=\\frac{S_{\\text{res}}}{S_{\\text{phys}}}\n=\\frac{\\tilde{\\boldsymbol{\\mu}}^\\top\\tilde{\\boldsymbol{\\mu}}_{\\text{res}}}\n       {\\tilde{\\boldsymbol{\\mu}}^\\top\\tilde{\\boldsymbol{\\mu}}_{\\text{phys}}}\\,",
+    "lean_declaration": "PEGP.eqA17",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 90,
+    "kernel_log_line": 61,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "A.18",
+    "labels": [],
+    "tex": "R_{\\mathrm{joint}}=\n\\frac{\\sum_d A_d S_{\\mathrm{res},d}}\n     {\\sum_d A_d S_{\\mathrm{phys},d}}.",
+    "lean_declaration": "PEGP.eqA18",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixA.lean",
+    "declaration_line": 112,
+    "kernel_log_line": 64,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.1",
+    "labels": [],
+    "tex": "\\mathcal E(f)&=\\bigl(f_{d_1}(s_{(1)}),\\ldots,f_{d_{n_{\\mathrm{obs}}}}(s_{(n_{\\mathrm{obs}})})\\bigr)^\\top,",
+    "lean_declaration": "PEGP.eqD1",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 20,
+    "kernel_log_line": 319,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.2",
+    "labels": [],
+    "tex": "\\Sigma_{y,\\mathrm{obs}}&=\\operatorname{diag}\\bigl(\\sigma_{y,d_1}^2,\\ldots,\\sigma_{y,d_{n_{\\mathrm{obs}}}}^2\\bigr),\n\\qquad \\sigma_{y,d}^2>0,",
+    "lean_declaration": "PEGP.eqD2",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 26,
+    "kernel_log_line": 322,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.3",
+    "labels": [],
+    "tex": "[\\mathbf K_{\\mathrm{obs}}]_{jk}&=[K_{\\mathrm{tot}}(s_{(j)},s_{(k)})]_{d_jd_k}.",
+    "lean_declaration": "PEGP.eqD3",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 33,
+    "kernel_log_line": 325,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.4",
+    "labels": [
+      "eq:Htot_norm"
+    ],
+    "tex": "\\|f\\|_{\\mathcal H_{\\mathrm{tot}}}^2\n&=\\min_{\\substack{f=f_1+f_2\\\\ f_1\\in\\mathcal H_{\\mathrm{lin}},\\ f_2\\in\\mathcal H_{\\mathrm{res}}}}\n\\bigl(\\|f_1\\|_{\\mathcal H_{\\mathrm{lin}}}^2+\\|f_2\\|_{\\mathcal H_{\\mathrm{res}}}^2\\bigr),\\label{eq:Htot_norm}",
+    "lean_declaration": "PEGP.eqD4",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 80,
+    "kernel_log_line": 334,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.5",
+    "labels": [
+      "eq:Hlin_norm"
+    ],
+    "tex": "\\|f\\|_{\\mathcal H_{\\mathrm{lin}}}\n&=\\min\\{\\|h\\|_{\\mathcal H_{K_0}}:L_sh=f\\}.\\label{eq:Hlin_norm}",
+    "lean_declaration": "PEGP.eqD5",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 41,
+    "kernel_log_line": 328,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.6",
+    "labels": [
+      "eq:exact_component_means"
+    ],
+    "tex": "\\label{eq:exact_component_means}\n\\mu_{\\mathrm{phys}}(s)=\\mathbf k^{\\mathrm{lin}}_{\\mathrm{obs}}(s)\\mathbf c,\n\\qquad\n\\mu_{\\mathrm{res}}(s)=\\mathbf k^{\\mathrm{res}}_{\\mathrm{obs}}(s)\\mathbf c,\n\\qquad\n\\mathbf c=(\\mathbf K_{\\mathrm{obs}}+\\Sigma_{y,\\mathrm{obs}})^{-1}\\mathbf y.",
+    "lean_declaration": "PEGP.eqD6",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 140,
+    "kernel_log_line": 353,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.7",
+    "labels": [],
+    "tex": "f_\\star=\\mathcal E_\\star^*\\Sigma_{y,\\mathrm{obs}}^{-1}\n\\bigl[\\mathbf y-\\mathcal E(f_1+f_2)\\bigr],\n\\qquad \\star\\in\\{\\mathrm{lin},\\mathrm{res}\\}.",
+    "lean_declaration": "PEGP.eqD7",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 170,
+    "kernel_log_line": 371,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.8",
+    "labels": [],
+    "tex": "0=\\iint k_{\\mathrm{res}}(s,s')\\,d\\nu(s)\\,d\\nu(s')\n=\\int_{\\mathbb R^2}S_{\\mathrm{res}}(\\xi)|\\widehat\\nu(\\xi)|^2\\,d\\xi,",
+    "lean_declaration": "PEGP.eqD8",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/Spectral.lean",
+    "declaration_line": 204,
+    "kernel_log_line": 1339,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.9",
+    "labels": [
+      "eq:constraint_residual_spectrum"
+    ],
+    "tex": "\\label{eq:constraint_residual_spectrum}\n\\operatorname{Var}\\bigl[(L_sZ_{\\mathrm{lin}})_i(s)\\bigr]\n=\\int_{\\mathbb R^2}S_0(\\kappa,\\omega)\n\\bigl\\|e_i^\\top M(\\kappa,\\omega)^2\\bigr\\|_2^2\\,d\\kappa\\,d\\omega,",
+    "lean_declaration": null,
+    "verification_kind": "derivation",
+    "status": "NOT FORMALIZED",
+    "manuscript": "second_round.tex",
+    "note": "Fourier representation of the variance is not formalized; the conclusion drawn from it, strictly positive variance, is formally verified by PEGP.eq57 through a different proof."
+  },
+  {
+    "number": "D.10",
+    "labels": [
+      "eq:residual_variance_limit"
+    ],
+    "tex": "\\label{eq:residual_variance_limit}\n\\operatorname{Var}\\bigl[(L_sZ_{\\mathrm{lin}})_i(s)\\bigr]\n=D_{i,s}^2D_{i,s'}^2k_0(s,s')\\big|_{s'=s}\n=3\\sigma^2\\left(\\frac{1}{\\ell_t^2}+\\frac{(\\lambda_i^0)^2}{\\ell_x^2}\\right)^2.",
+    "lean_declaration": "PEGP.eqD10",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 644,
+    "kernel_log_line": 432,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.11",
+    "labels": [
+      "eq:nonlinear_ARZ_operator"
+    ],
+    "tex": "\\label{eq:nonlinear_ARZ_operator}\n\\mathcal N_i(\\bm w)=\\partial_tw_i+\n\\lambda_i\\bigl(g(\\bm w)\\bigr)\\partial_xw_i-\n\\frac{V(\\rho)-v}{\\tau},\n\\qquad (\\rho,v)=g(\\bm w),\\quad i=1,2.",
+    "lean_declaration": "PEGP.eqD11",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 218,
+    "kernel_log_line": 378,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.12",
+    "labels": [
+      "eq:linearization_constant"
+    ],
+    "tex": "\\label{eq:linearization_constant}\nC_{\\mathcal N}=\\max_i\\operatorname{Lip}(\\lambda_i\\circ g)\n+\\frac{2}{\\tau}\\sup_{|z-z_0|\\le2\\varepsilon_0}|\\psi''(z)|,",
+    "lean_declaration": "PEGP.eqD12",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 332,
+    "kernel_log_line": 394,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.13",
+    "labels": [],
+    "tex": "\\psi(z_0+\\delta z)-v_0-\\delta w_2\n=\\alpha\\delta w_1-\\beta\\delta w_2+r_\\psi,\n\\qquad\n|r_\\psi|\\le\\tfrac12\\sup|\\psi''|\\,|\\delta z|^2,",
+    "lean_declaration": "PEGP.eqD13",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 312,
+    "kernel_log_line": 388,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "D.14",
+    "labels": [],
+    "tex": "R_i(\\bm W)=\n\\bigl[\\lambda_i(g(\\bm w_0+\\bm W))-\\lambda_i^0\\bigr]\n\\partial_x\\delta w_i-\\frac{r_\\psi}{\\tau}.",
+    "lean_declaration": "PEGP.eqD12",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixD.lean",
+    "declaration_line": 332,
+    "kernel_log_line": 394,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.1",
+    "labels": [
+      "eq:hcgp_arz_operator"
+    ],
+    "tex": "\\label{eq:hcgp_arz_operator}\n(L_h\\bm W)_{ij}=\\frac{\\bm W_{i+1,j}-\\bm W_{i-1,j}}{2\\Delta t}+\\Lambda\\,\\frac{\\bm W_{i,j+1}-\\bm W_{i,j-1}}{2\\Delta x}-\\frac1\\tau C\\,\\bm W_{ij},",
+    "lean_declaration": "PEGP.eqE1",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 17,
+    "kernel_log_line": 445,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.2",
+    "labels": [
+      "eq:hcgp_constraint"
+    ],
+    "tex": "\\label{eq:hcgp_constraint}\nA\\bm z=\\bm 0,\\qquad A=\\Delta t\\,s_{\\mathrm{ref}}\\,L_h\\in\\mathbb R^{m\\times2n},\\qquad m=2(n_t-2)(n_x-2).",
+    "lean_declaration": "PEGP.eqE2",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 44,
+    "kernel_log_line": 453,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.3",
+    "labels": [],
+    "tex": "\\dim\\ker A=2n-m=4(n_t+n_x-2),",
+    "lean_declaration": "PEGP.eqE3",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 61,
+    "kernel_log_line": 461,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.4",
+    "labels": [],
+    "tex": "\\mathbf K=\\begin{pmatrix}\\mathbf K_t\\otimes\\mathbf K_x&\\bm 0\\\\\\bm 0&\\mathbf K_t\\otimes\\mathbf K_x\\end{pmatrix}+\\eta I_{2n},",
+    "lean_declaration": "PEGP.eqE4",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 108,
+    "kernel_log_line": 483,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.5",
+    "labels": [],
+    "tex": "p(\\bm c\\mid A\\bm z=\\bm 0)\\propto\\exp\\!\\Bigl(-\\tfrac12\\,\\bm c^\\top B^\\top\\mathbf K^{-1}B\\,\\bm c\\Bigr).",
+    "lean_declaration": "PEGP.eqE5",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 284,
+    "kernel_log_line": 544,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.6",
+    "labels": [
+      "eq:hcgp_prior"
+    ],
+    "tex": "\\label{eq:hcgp_prior}\n\\bm c\\sim\\mathcal N\\bigl(\\bm 0,\\mathbf G^{-1}\\bigr),\\qquad \\mathbf G=B^\\top\\mathbf K^{-1}B,\\qquad\n\\bm z=B\\bm c\\sim\\mathcal N\\bigl(\\bm 0,\\,B\\mathbf G^{-1}B^\\top\\bigr).",
+    "lean_declaration": "PEGP.eqE6",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 329,
+    "kernel_log_line": 558,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.7",
+    "labels": [],
+    "tex": "\\bm y=\\frac{1}{s_{\\mathrm{ref}}}\\bigl(v+P(\\rho)-v_0-P(\\rho_0),\\;v-v_0\\bigr)^\\top.",
+    "lean_declaration": "PEGP.eqE7",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 414,
+    "kernel_log_line": 579,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.8",
+    "labels": [
+      "eq:hcgp_posterior"
+    ],
+    "tex": "\\label{eq:hcgp_posterior}\n\\bm c\\mid\\bm y_{\\mathcal O}\\sim\\mathcal N(\\bm m_c,\\mathbf S_c),\\qquad\n\\mathbf S_c=\\bigl(\\mathbf G+\\sigma_n^{-2}H^\\top H\\bigr)^{-1},\\qquad\n\\bm m_c=\\sigma_n^{-2}\\,\\mathbf S_c H^\\top\\bm y_{\\mathcal O},",
+    "lean_declaration": "PEGP.eqE8",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 500,
+    "kernel_log_line": 594,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.9",
+    "labels": [],
+    "tex": "\\text{(i)}\\quad &(\\partial_t+\\lambda\\partial_x)u=0,",
+    "lean_declaration": "PEGP.eqE9",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 581,
+    "kernel_log_line": 604,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.10",
+    "labels": [],
+    "tex": "\\text{(ii)}\\quad &(\\partial_t+c_f\\partial_x)(\\partial_t-c_b\\partial_x)u=\\partial_{tt}u+(c_f-c_b)\\,\\partial_{tx}u-c_fc_b\\,\\partial_{xx}u=0,",
+    "lean_declaration": "PEGP.eqE10",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 593,
+    "kernel_log_line": 606,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.11",
+    "labels": [],
+    "tex": "H=\\begin{pmatrix}B_{\\mathcal O}\\\\ \\gamma\\,(s_\\rho/s_v)\\,B_{\\mathcal O}\\end{pmatrix}.",
+    "lean_declaration": "PEGP.eqE11",
+    "verification_kind": "definition",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 627,
+    "kernel_log_line": 614,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  },
+  {
+    "number": "E.12",
+    "labels": [],
+    "tex": "F_{\\mathrm{ARZ}}=\\min_{k}\\,\\min_{\\bm c}\\,\\frac{\\lVert\\bm y^{(k)}_{\\mathcal T}-B^{(k)}_{\\mathcal T}\\bm c\\rVert}{\\sqrt{2|\\mathcal T|}},",
+    "lean_declaration": "PEGP.eqE12",
+    "verification_kind": "derivation",
+    "status": "FORMALLY VERIFIED",
+    "declaration_file": "PEGP/AppendixE.lean",
+    "declaration_line": 645,
+    "kernel_log_line": 622,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manuscript": "second_round.tex"
+  }
+]

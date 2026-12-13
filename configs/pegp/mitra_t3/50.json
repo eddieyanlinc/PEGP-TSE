@@ -1,0 +1,5 @@
+{
+ "cases": ["50", "50s1", "50s2", "50s3", "50s4"],
+ "pegp_lwr": {"inducing": 2048, "epochs": 800, "phys_init": 0.7, "len_init": [120, 20]},
+ "pegp_arz": {"epochs": 1000, "phys_init": 0.9, "len_init": [60, 40]}
+}

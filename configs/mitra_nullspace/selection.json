@@ -1,0 +1,94 @@
+{
+ "data": {
+  "source": "MiTra, OPARA doi:10.25532/OPARA-881 (CC BY 4.0)",
+  "hashes": {
+   "T3": {
+    "zip": "data/mitra_zips/Data_T3.zip",
+    "zip_sha256": null,
+    "stitched_csv": "data/mitra_raw/Data_T3/T3_DAll.csv",
+    "stitched_sha256": "a21ae2065cade8cb43eb95d92ecd2e0656b647b80a11a9dd114f1ba846a49c52",
+    "bytes": 457316377
+   },
+   "T4": {
+    "zip": "data/mitra_zips/Data_T4.zip",
+    "zip_sha256": null,
+    "stitched_csv": "data/mitra_raw/Data_T4/T4_DAll.csv",
+    "stitched_sha256": "a3397014c5a7b5c4cbc8eaa0ecddf574b2c057372d40d057cb901a47281fb96b",
+    "bytes": 637848558
+   },
+   "T8": {
+    "zip": "data/mitra_zips/Data_T8.zip",
+    "zip_sha256": null,
+    "stitched_csv": "data/mitra_raw/Data_T8/T8_DAll.csv",
+    "stitched_sha256": "d6e175b66185045191ef9b909e3e01d75f624d5709dd994d1d563c48d0a9df3c",
+    "bytes": 1285898691
+   }
+  }
+ },
+ "campaigns": [
+  "T3",
+  "T4",
+  "T8"
+ ],
+ "road_frame": {
+  "origin_utm": [
+   511849.9169855532,
+   5026495.180020278
+  ],
+  "axis": [
+   0.8950869235533465,
+   -0.44589169008157764
+  ],
+  "normal_left": [
+   0.44589169008157764,
+   0.8950869235533465
+  ],
+  "axis_bearing_deg": -26.48040296223975
+ },
+ "primary_lane": 4,
+ "sensitivity_lanes": [
+  5
+ ],
+ "domain": {
+  "x_long_m": [
+   -460.0,
+   420.0
+  ],
+  "t_s": [
+   0.0,
+   900.0
+  ],
+  "half_open": true
+ },
+ "grids": {
+  "primary": "20m10s",
+  "all": {
+   "40m20s": [
+    40.0,
+    20.0
+   ],
+   "20m10s": [
+    20.0,
+    10.0
+   ],
+   "10m5s": [
+    10.0,
+    5.0
+   ]
+  }
+ },
+ "lane5_grids": [
+  "20m10s"
+ ],
+ "physical_parameter_protocol": {
+  "alpha": -0.636,
+  "beta": 0.364,
+  "tau_s": 82.0,
+  "s_ref_mps": 25.0,
+  "tau_sensitivity_s": [
+   41.0,
+   82.0,
+   164.0
+  ]
+ }
+}

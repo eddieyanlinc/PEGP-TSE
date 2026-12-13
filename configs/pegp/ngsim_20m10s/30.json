@@ -1,0 +1,5 @@
+{
+ "cases": ["30", "30s1", "30s2", "30s3", "30s4"],
+ "pegp_lwr": {"inducing": 2048, "len_init": [4, 3], "res_len_init": [10, 10]},
+ "pegp_arz": {"inducing": 1024, "res_len_init": [5, 5]}
+}

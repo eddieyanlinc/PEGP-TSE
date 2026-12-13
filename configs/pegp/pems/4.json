@@ -1,0 +1,5 @@
+{
+ "cases": ["4", "4s1", "4s2", "4s3", "4s4"],
+ "pegp_lwr": {"inducing": 128, "epochs": 50, "len_init": [24, 8]},
+ "pegp_arz": {"inducing": 128, "epochs": 50, "len_init": [24, 8]}
+}

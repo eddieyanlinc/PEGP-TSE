@@ -1,0 +1,362 @@
+⚠ [7352/7385] Replayed PEGP.Linearization
+warning: PEGP/Linearization.lean:25:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PEGP/Linearization.lean:39:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PEGP/Linearization.lean:54:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PEGP/Linearization.lean:56:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7354/7385] Replayed PEGP.FirstVariation
+warning: PEGP/FirstVariation.lean:45:26: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵q̵u̵i̵l̵i̵b̵r̵i̵u̵m̵,̵z̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲e̲q̲u̲i̲l̲i̲b̲r̲i̲u̲m̲,̲ ̲z̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲T̲a̲i̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/FirstVariation.lean:45:41: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵q̵u̵i̵l̵i̵b̵r̵i̵u̵m̵,̵z̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵H̵e̵a̵d̵,̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]̵[̲e̲q̲u̲i̲l̲i̲b̲r̲i̲u̲m̲,̲ ̲z̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲H̲e̲a̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/FirstVariation.lean:46:26: This simp argument is unused:
+  ze
+
+Hint: Omit it from the simp argument list.
+  simp only [nonlinear, z̵e̵,̵ ̵source, l, F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵t̵x̵,̵x̵x̵,̵ ̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵d̵t̵,̵d̵x̵,̵d̵e̵r̵i̵v̵_̵c̵o̵n̵s̵t̵_̵a̵d̵d̵,̵d̵e̵r̵i̵v̵_̵c̵o̵n̵s̵t̵_̵m̵u̵l̵_̵f̵i̵e̵l̵d̵,̵i̵d̵_̵e̵q̵]̵F̲u̲n̲c̲t̲i̲o̲n̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲t̲x̲,̲ ̲x̲x̲,̲ ̲P̲i̲.̲a̲d̲d̲_̲a̲p̲p̲l̲y̲,̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲d̲t̲,̲ ̲d̲x̲,̲ ̲d̲e̲r̲i̲v̲_̲c̲o̲n̲s̲t̲_̲a̲d̲d̲,̲ ̲d̲e̲r̲i̲v̲_̲c̲o̲n̲s̲t̲_̲m̲u̲l̲_̲f̲i̲e̲l̲d̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/FirstVariation.lean:46:41: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [nonlinear, ze, source, l, F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵t̵x̵,̵x̵x̵,̵ ̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵d̵t̵,̵d̵x̵,̵d̵e̵r̵i̵v̵_̵c̵o̵n̵s̵t̵_̵a̵d̵d̵,̵d̵e̵r̵i̵v̵_̵c̵o̵n̵s̵t̵_̵m̵u̵l̵_̵f̵i̵e̵l̵d̵,̵i̵d̵_̵e̵q̵]̵t̲x̲,̲ ̲x̲x̲,̲ ̲P̲i̲.̲a̲d̲d̲_̲a̲p̲p̲l̲y̲,̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲d̲t̲,̲ ̲d̲x̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲d̲e̲r̲i̲v̲_̲c̲o̲n̲s̲t̲_̲a̲d̲d̲,̲ ̲d̲e̲r̲i̲v̲_̲c̲o̲n̲s̲t̲_̲m̲u̲l̲_̲f̲i̲e̲l̲d̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7355/7385] Replayed PEGP.Kernel
+warning: PEGP/Kernel.lean:20:56: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [diagonalKernel,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7357/7385] Replayed PEGP.MeanSquare
+warning: PEGP/MeanSquare.lean:57:8: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/MeanSquare.lean:96:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7359/7385] Replayed PEGP.Inference
+warning: PEGP/Inference.lean:24:0: automatically included section variable(s) unused in theorem `PEGP.schurMatrixFormula`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/Inference.lean:43:8: automatically included section variable(s) unused in theorem `_private.PEGP.Inference.0.PEGP.componentLp`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/Inference.lean:46:8: automatically included section variable(s) unused in theorem `_private.PEGP.Inference.0.PEGP.rowLp`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/Inference.lean:129:0: automatically included section variable(s) unused in theorem `PEGP.eq69`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/Inference.lean:133:0: automatically included section variable(s) unused in theorem `PEGP.eq72`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7361/7385] Replayed PEGP.Evaluation
+warning: PEGP/Evaluation.lean:34:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7366/7385] Replayed PEGP.Constraint
+warning: PEGP/Constraint.lean:11:41: unused variable `hl`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PEGP/Constraint.lean:128:39: This simp argument is unused:
+  Real.dist_eq
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵e̵t̵r̵i̵c̵.̵m̵e̵m̵_̵b̵a̵l̵l̵,̵P̵r̵o̵d̵.̵d̵i̵s̵t̵_̵e̵q̵,̵R̵e̵a̵l̵.̵d̵i̵s̵t̵_̵e̵q̵,̵a̵b̵s̵_̵o̵f̵_̵p̵o̵s̵[̲M̲e̲t̲r̲i̲c̲.̲m̲e̲m̲_̲b̲a̲l̲l̲,̲ ̲P̲r̲o̲d̲.̲d̲i̲s̲t̲_̲e̲q̲,̲ ̲a̲b̲s̲_̲o̲f̲_̲p̲o̲s̲ hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/Constraint.lean:130:39: This simp argument is unused:
+  Real.dist_eq
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵e̵t̵r̵i̵c̵.̵m̵e̵m̵_̵b̵a̵l̵l̵,̵P̵r̵o̵d̵.̵d̵i̵s̵t̵_̵e̵q̵,̵R̵e̵a̵l̵.̵d̵i̵s̵t̵_̵e̵q̵,̵a̵b̵s̵_̵o̵f̵_̵p̵o̵s̵[̲M̲e̲t̲r̲i̲c̲.̲m̲e̲m̲_̲b̲a̲l̲l̲,̲ ̲P̲r̲o̲d̲.̲d̲i̲s̲t̲_̲e̲q̲,̲ ̲a̲b̲s̲_̲o̲f̲_̲p̲o̲s̲ hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7372/7385] Replayed PEGP.GaussianRegression
+warning: PEGP/GaussianRegression.lean:67:0: automatically included section variable(s) unused in theorem `PEGP.crossTranspose`:
+  [BorelSpace E]
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype J]
+  [DecidableEq J]
+  [IsGaussian q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace E] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [IsGaussian q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/GaussianRegression.lean:70:0: automatically included section variable(s) unused in theorem `PEGP.crossMat`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/GaussianRegression.lean:79:0: automatically included section variable(s) unused in theorem `PEGP.crossSub`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7373/7385] Replayed PEGP.SchurPrior
+warning: PEGP/SchurPrior.lean:18:0: automatically included section variable(s) unused in theorem `PEGP.mappedCov`:
+  [DecidableEq J]
+  [IsGaussian q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] [IsGaussian q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7374/7385] Replayed PEGP.PosteriorMean
+warning: PEGP/PosteriorMean.lean:27:8: automatically included section variable(s) unused in theorem `_private.PEGP.PosteriorMean.0.PEGP.gramPSD`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7375/7385] Replayed PEGP.GaussianDensity
+warning: PEGP/GaussianDensity.lean:10:8: automatically included section variable(s) unused in theorem `_private.PEGP.GaussianDensity.0.PEGP.evalInt`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/GaussianDensity.lean:38:8: automatically included section variable(s) unused in theorem `_private.PEGP.GaussianDensity.0.PEGP.standardDensity`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/GaussianDensity.lean:96:8: automatically included section variable(s) unused in theorem `_private.PEGP.GaussianDensity.0.PEGP.standardLog`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/GaussianDensity.lean:139:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [7376/7385] Replayed PEGP.GaussianKL
+warning: PEGP/GaussianKL.lean:24:8: automatically included section variable(s) unused in theorem `_private.PEGP.GaussianKL.0.PEGP.logRatio`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7379/7385] Replayed PEGP.Section4
+warning: PEGP/Section4.lean:134:21: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+warning: PEGP/Section4.lean:135:21: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+⚠ [7380/7385] Replayed PEGP.AppendixA
+warning: PEGP/AppendixA.lean:20:0: automatically included section variable(s) unused in theorem `PEGP.eqA1`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixA.lean:27:0: automatically included section variable(s) unused in theorem `PEGP.eqA4`:
+  [Fintype X]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixA.lean:28:0: automatically included section variable(s) unused in theorem `PEGP.eqA5`:
+  [Fintype X]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixA.lean:30:0: automatically included section variable(s) unused in theorem `PEGP.meanAdditive`:
+  [Fintype X]
+  [DecidableEq Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7381/7385] Replayed PEGP.AppendixE
+warning: PEGP/AppendixE.lean:44:0: automatically included section variable(s) unused in theorem `PEGP.eqE2`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:50:0: automatically included section variable(s) unused in theorem `PEGP.scaledState`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:108:0: automatically included section variable(s) unused in theorem `PEGP.eqE4`:
+  [Fintype T]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:111:0: automatically included section variable(s) unused in theorem `PEGP.priorBlocks`:
+  [Fintype T]
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:155:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+warning: PEGP/AppendixE.lean:156:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+warning: PEGP/AppendixE.lean:233:0: automatically included section variable(s) unused in theorem `PEGP.linMean`:
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:257:8: automatically included section variable(s) unused in theorem `_private.PEGP.AppendixE.0.PEGP.injOfOrtho`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:436:8: automatically included section variable(s) unused in theorem `_private.PEGP.AppendixE.0.PEGP.prodCov`:
+  [DecidableEq δ]
+  [DecidableEq O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq δ] [DecidableEq O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:627:0: automatically included section variable(s) unused in theorem `PEGP.eqE11`:
+  [Fintype O]
+  [Fintype δ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype O] [Fintype δ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PEGP/AppendixE.lean:632:0: automatically included section variable(s) unused in theorem `PEGP.lwrObs`:
+  [Fintype O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [7382/7385] Replayed PEGP.AppendixD
+warning: PEGP/AppendixD.lean:370:25: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  simp [equilibrium, Matrix.vecH̵e̵a̵d̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵Tail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/AppendixD.lean:370:41: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  simp [equilibrium, Matrix.vecHead,̵ ̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/AppendixD.lean:376:32: This simp argument is unused:
+  Matrix.vecHead
+
+Hint: Omit it from the simp argument list.
+  simp [equilibrium, ψ, beta, Matrix.vecH̵e̵a̵d̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵Tail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PEGP/AppendixD.lean:376:48: This simp argument is unused:
+  Matrix.vecTail
+
+Hint: Omit it from the simp argument list.
+  simp [equilibrium, ψ, beta, Matrix.vecHead,̵ ̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵T̵a̵i̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (7385 jobs).

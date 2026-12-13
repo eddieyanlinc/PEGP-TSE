@@ -1,0 +1,10 @@
+{
+ "calibrate_finished": "2026-12-02T16:06:34",
+ "synthetic_passed": true,
+ "synthetic_finished": "2026-12-02T16:07:00",
+ "fixed_all_accepted": true,
+ "fixed_finished": "2026-12-02T16:07:17",
+ "sweep_all_accepted": true,
+ "reference-sweep_finished": "2026-12-02T16:07:53",
+ "tau_finished": "2026-12-02T16:07:54"
+}

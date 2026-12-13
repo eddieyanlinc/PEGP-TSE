@@ -1,0 +1,62 @@
+{
+ "selection_sha256": "366063918b42f1486694c62f6409f38b244036b4c159942bc4cb35837bcc7648",
+ "protocol": {
+  "alpha": -0.636,
+  "beta": 0.364,
+  "tau_s": 82.0,
+  "s_ref_mps": 25.0,
+  "tau_sensitivity_s": [
+   41.0,
+   82.0,
+   164.0
+  ]
+ },
+ "calibration_data": {
+  "lane": 4,
+  "grid": "20m10s",
+  "weights": "each campaign total weight 1/3",
+  "fields": {
+   "T3": {
+    "cells": 3911,
+    "density_sha256": "83912845f75120d48c393891f954966104f7011526aeb7cc818881605169ffc6",
+    "speed_sha256": "0c088461d1563c7c565d9d9c7c6e9d6a1a2b89b46480a4124fc0b33a34491da4"
+   },
+   "T4": {
+    "cells": 3960,
+    "density_sha256": "815ba3ee64c98b342d5796f81e9c6e07d40b110154b7dbac553192cf13356416",
+    "speed_sha256": "5f70cfadb57ab661bad6970ad6baff500bc8b3aebc2682fff01dacbcb9175a5e"
+   },
+   "T8": {
+    "cells": 3952,
+    "density_sha256": "54026f2d6cab74bb3a763464c4353301a823ec0693c109c48ddb04c3a289aae7",
+    "speed_sha256": "8bf58569a9a91182f30f944bfdfdade09a999d6106e102d4a3c15da7583878a3"
+   }
+  }
+ },
+ "units": "SI: rho veh/m, v m/s, kappa m^3/(veh^2 s) (P in m/s), c1 m^2/(veh s), tau s",
+ "parameters": {
+  "c0": 27.329864002678516,
+  "c1": -235.09015515282314,
+  "kappa": 6733.14250197756,
+  "tau": 82.0,
+  "rho0": 0.05489837896974395,
+  "alpha": -0.636,
+  "s_ref": 25.0,
+  "v0": 14.423795573042927,
+  "beta": 0.364,
+  "lambda1": 14.423795573042927,
+  "lambda2": -5.868764850912402,
+  "a": -0.00775609756097561,
+  "b": 0.004439024390243902,
+  "c_eq": 1.5177271434073383,
+  "c_slow": -5.868764850912402,
+  "rho0_veh_km": 54.89837896974395,
+  "rho_jam_veh_km": 116.25269456695203,
+  "subcharacteristic_c_slow_le_c_eq_le_v0": true,
+  "issues": []
+ },
+ "fit": {
+  "weighted_rmse_mps": 6.66379395819741,
+  "cells": 11823
+ }
+}
